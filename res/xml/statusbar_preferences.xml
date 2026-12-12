@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <CheckBoxPreference android:title="@string/enable_status_bar" android:key="status_bar_enabled" android:defaultValue="true" />
+    <com.techno.technoui.SeekBarPreference android:title="@string/status_bar_thickness" android:key="status_bar_thickness" android:dependency="status_bar_enabled" android:defaultValue="25" />
+    <com.techno.technoui.SeekBarPreference android:title="@string/side_padding" android:key="status_bar_side_padding" android:dependency="status_bar_enabled" android:defaultValue="0" />
+    <CheckBoxPreference android:title="@string/hide_in_fullscreen" android:key="status_bar_hide_fullscreen" android:summary="@string/hide_in_fullscreen_summary" android:dependency="status_bar_enabled" android:defaultValue="true" />
+    <ListPreference android:title="Battery Style" android:key="battery_style" android:summary="%s" android:dependency="status_bar_enabled" android:defaultValue="classic" android:dialogTitle="Battery Style" android:entries="@array/battery_style_entries" android:entryValues="@array/battery_style_values" />
+    <CheckBoxPreference android:title="Battery text" android:key="battery_text" android:layout="@layout/pref_hidden" android:summary="Show the battery percentage inside the battery icon (Android 4.4 style)" android:dependency="status_bar_enabled" android:defaultValue="false" />
+    <CheckBoxPreference android:title="Show the 100% Battery Text" android:key="battery_text_100" android:layout="@layout/pref_hidden" android:summary="Show the percentage when the battery is full (hidden in Android 4.4)" android:defaultValue="false" />
+    <CheckBoxPreference android:title="Battery text next to icon" android:key="battery_text_side" android:layout="@layout/pref_hidden" android:summary="Show the battery percentage beside the battery icon (Android 4.0 and 4.2-4.3 themes)" android:dependency="status_bar_enabled" android:defaultValue="false" />
+    <ListPreference android:entries="@array/mock_signal_entries" android:title="Mock Signal connection" android:key="mock_signal" android:summary="%s" android:dependency="status_bar_enabled" android:defaultValue="default" android:dialogTitle="Mock Signal connection" android:entryValues="@array/mock_signal_values" />
+    <CheckBoxPreference android:title="Signal bars on while on Wi-Fi" android:key="data_icon_wifi" android:summary="Show the mobile signal bars as active (on) while Wi-Fi is connected; the connection type icon stays hidden" android:dependency="status_bar_enabled" android:defaultValue="false" />
+    <CheckBoxPreference android:title="ColorInd" android:key="color_ind" android:summary="Color the mobile data icons (signal bars and connection type)" android:dependency="status_bar_enabled" android:defaultValue="false" />
+    <com.techno.technoui.ColorIndPreference android:title="ColorInd color" android:key="color_ind_color" android:summary="Choose the color" android:dependency="color_ind" android:dialogTitle="Set background color" />
+</PreferenceScreen>

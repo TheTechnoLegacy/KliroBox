@@ -1,0 +1,2 @@
+package com.techno.technoui.ics;
+public final class IcsSettings { public static android.content.SharedPreferences prefs(android.content.Context c){return null;} public static boolean isNavBarEnabled(android.content.Context c){return true;} public static boolean isStatusBarEnabled(android.content.Context c){return true;} public static String notificationsMode(android.content.Context c){return "";} }

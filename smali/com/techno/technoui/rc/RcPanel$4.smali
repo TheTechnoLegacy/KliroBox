@@ -1,0 +1,29 @@
+.class Lcom/techno/technoui/rc/RcPanel$4;
+.super Ljava/lang/Object;
+.implements Landroid/view/View$OnClickListener;
+.source "RcPanel.java"
+
+.annotation system Ldalvik/annotation/EnclosingMethod;
+  value = Lcom/techno/technoui/rc/RcPanel;->attach(Landroid/app/Activity;)V
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 0
+  name = null
+.end annotation
+
+.method constructor <init>()V
+  .registers 1
+  .prologue
+  .line 198
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+
+.method public onClick(Landroid/view/View;)V
+  .registers 2
+  .prologue
+  .line 201
+    invoke-static { }, Lcom/techno/technoui/rc/RcPanel;->hide()V
+  .line 202
+    return-void
+.end method

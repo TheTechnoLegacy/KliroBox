@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ListPreference android:entries="@array/notifications_entries" android:title="@string/notifications" android:key="notifications_mode" android:summary="%s" android:defaultValue="on" android:entryValues="@array/notifications_values" />
+    <ListPreference android:entries="@array/notif_open_entries" android:title="Open notification panel by" android:key="notif_open_mode" android:summary="%s" android:defaultValue="drag" android:entryValues="@array/notif_open_values" />
+    <CheckBoxPreference android:title="@string/use_notification_panel" android:key="use_notification_panel" android:defaultValue="true" />
+    <CheckBoxPreference android:title="Tablet-style shade (JB)" android:key="jb_tablet_force" android:summary="Floating notification and quick settings panels. Always on for screens 600dp or wider; check to force it on smaller screens" android:defaultValue="false" />
+    <CheckBoxPreference android:title="Hide the system shade" android:key="block_system_shade" android:summary="Close Android's own notification shade if it opens while the custom panel is enabled (Android 12 and later)" android:defaultValue="true" />
+    <CheckBoxPreference android:title="Change style of notification directly" android:key="notif_style_direct" android:summary="Hold a notification card to change its style (Default or Silent), dismiss it or turn it off without opening Settings" android:defaultValue="false" />
+</PreferenceScreen>

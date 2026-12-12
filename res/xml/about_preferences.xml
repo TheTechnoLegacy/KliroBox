@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Preference android:title="Status" android:key="about_status" android:summary="Accessibility service and active theme" />
+    <Preference android:title="Legal information" android:key="about_legal" />
+    <Preference android:title="App name" android:key="about_name" android:selectable="false" />
+    <Preference android:title="Package name" android:key="about_package" android:selectable="false" />
+    <Preference android:title="Version" android:key="about_version" android:selectable="false" />
+    <Preference android:title="Build number" android:key="about_build" android:selectable="false" />
+    <Preference android:title="Android version" android:key="about_android" android:selectable="false" />
+    <Preference android:title="Model number" android:key="about_model" android:selectable="false" />
+</PreferenceScreen>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="notifications_entries">
+        <item>Off</item>
+        <item>On</item>
+        <item>On but replacing system</item>
+    </string-array>
+    <string-array name="notifications_values">
+        <item>off</item>
+        <item>on</item>
+        <item>replace</item>
+    </string-array>
+    <string-array name="fullscreen_method_entries">
+        <item>Automatic</item>
+        <item>Window insets</item>
+        <item>Layout frame</item>
+        <item>Visible frame</item>
+    </string-array>
+    <string-array name="fullscreen_method_values">
+        <item>auto</item>
+        <item>insets</item>
+        <item>frame</item>
+        <item>visible</item>
+    </string-array>
+    <string-array name="theme_entries">
+        <item>Android 1.0-2.2</item>
+        <item>Android 2.3</item>
+        <item>Android 3.2</item>
+        <item>Android 4.0</item>
+        <item>Android 4.1</item>
+        <item>Android 4.2-4.3</item>
+        <item>Android 4.4</item>
+        <item>Android 5.1</item>
+    </string-array>
+    <string-array name="theme_values">
+        <item>android_10_22</item>
+        <item>android_23</item>
+        <item>android_32</item>
+        <item>android_40</item>
+        <item>android_41</item>
+        <item>android_41_43</item>
+        <item>android_44</item>
+        <item>android_51</item>
+    </string-array>
+    <string-array name="lb_style_entries">
+        <item>Android 4.x</item>
+        <item>Android 2.3</item>
+        <item>Android 1.0 - 2.2</item>
+    </string-array>
+    <string-array name="lb_style_values">
+        <item>android_4x</item>
+        <item>android_23</item>
+        <item>android_10_22</item>
+    </string-array>
+    <string-array name="mock_signal_entries">
+        <item>Default</item>
+        <item>1X</item>
+        <item>G</item>
+        <item>E</item>
+        <item>3G</item>
+        <item>H</item>
+        <item>H+</item>
+        <item>4G</item>
+    </string-array>
+    <string-array name="mock_signal_values">
+        <item>default</item>
+        <item>1x</item>
+        <item>g</item>
+        <item>e</item>
+        <item>3g</item>
+        <item>h</item>
+        <item>hplus</item>
+        <item>4g</item>
+    </string-array>
+    <string-array name="sysbar_method_entries">
+        <item>Non-Root</item>
+        <item>Root</item>
+    </string-array>
+    <string-array name="sysbar_method_values">
+        <item>non_root</item>
+        <item>root</item>
+    </string-array>
+    <string-array name="vp_default_entries">
+        <item>Automatic (media when playing, otherwise ringer)</item>
+        <item>Ringer</item>
+        <item>Notification</item>
+        <item>Media</item>
+        <item>Alarm</item>
+    </string-array>
+    <string-array name="vp_default_values">
+        <item>auto</item>
+        <item>2</item>
+        <item>5</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="vp_style_entries">
+        <item>Classic (4.x)</item>
+        <item>Android 5.1</item>
+    </string-array>
+    <string-array name="vp_style_values">
+        <item>ics</item>
+        <item>l51</item>
+    </string-array>
+    <string-array name="battery_style_entries">
+        <item>Classic</item>
+        <item>Classic with Percentage</item>
+        <item>Circular</item>
+        <item>Percentage-only</item>
+    </string-array>
+    <string-array name="battery_style_values">
+        <item>classic</item>
+        <item>classic_percent</item>
+        <item>circular</item>
+        <item>percent</item>
+    </string-array>
+    <string-array name="notif_open_entries">
+        <item>Dragging down</item>
+        <item>Tapping the status bar</item>
+    </string-array>
+    <string-array name="notif_open_values">
+        <item>drag</item>
+        <item>tap</item>
+    </string-array>
+    <string-array name="recents_style_entries">
+        <item>Android 2.2 (8 apps)</item>
+        <item>Android 1.0-2.1 (6 apps)</item>
+    </string-array>
+    <string-array name="recents_style_values">
+        <item>22</item>
+        <item>21</item>
+    </string-array>
+</resources>

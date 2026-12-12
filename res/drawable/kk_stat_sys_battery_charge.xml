@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<level-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/kk_batc_0" android:maxLevel="2" />
+    <item android:drawable="@drawable/kk_batc_5" android:maxLevel="7" />
+    <item android:drawable="@drawable/kk_batc_10" android:maxLevel="12" />
+    <item android:drawable="@drawable/kk_batc_15" android:maxLevel="17" />
+    <item android:drawable="@drawable/kk_batc_20" android:maxLevel="22" />
+    <item android:drawable="@drawable/kk_batc_25" android:maxLevel="27" />
+    <item android:drawable="@drawable/kk_batc_30" android:maxLevel="32" />
+    <item android:drawable="@drawable/kk_batc_35" android:maxLevel="37" />
+    <item android:drawable="@drawable/kk_batc_40" android:maxLevel="42" />
+    <item android:drawable="@drawable/kk_batc_45" android:maxLevel="47" />
+    <item android:drawable="@drawable/kk_batc_50" android:maxLevel="52" />
+    <item android:drawable="@drawable/kk_batc_55" android:maxLevel="57" />
+    <item android:drawable="@drawable/kk_batc_60" android:maxLevel="62" />
+    <item android:drawable="@drawable/kk_batc_65" android:maxLevel="67" />
+    <item android:drawable="@drawable/kk_batc_70" android:maxLevel="72" />
+    <item android:drawable="@drawable/kk_batc_75" android:maxLevel="77" />
+    <item android:drawable="@drawable/kk_batc_80" android:maxLevel="82" />
+    <item android:drawable="@drawable/kk_batc_85" android:maxLevel="87" />
+    <item android:drawable="@drawable/kk_batc_90" android:maxLevel="92" />
+    <item android:drawable="@drawable/kk_batc_95" android:maxLevel="97" />
+    <item android:drawable="@drawable/kk_batc_100" android:maxLevel="100" />
+</level-list>

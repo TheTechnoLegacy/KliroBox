@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LegacyBox</string>
+    <string name="accessibility_description">Draws the ported System UI (status bar, navigation bar) as an overlay and performs back, home, recents and notification shade actions.</string>
+    <string name="activation">Activation</string>
+    <string name="activate">Activate</string>
+    <string name="services">Services</string>
+    <string name="turn_on_accessibility">Turn on Accessibility</string>
+    <string name="turn_on_notifications">Turn on Notifications</string>
+    <string name="allow_phone_state">Allow phone state</string>
+    <string name="allow_phone_state_summary">Shows the 3G / 4G type icon</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="customization">Customization</string>
+    <string name="notifications">Notifications</string>
+    <string name="replace_system_message">"To replace the system notification alerts, run this command in adb:
+
+adb shell pm grant com.techno.technoui android.permission.WRITE_SECURE_SETTINGS"</string>
+    <string name="use_notification_panel">Use the Notification Panel</string>
+    <string name="status_bar">Status Bar</string>
+    <string name="enable_status_bar">Enable Status Bar</string>
+    <string name="status_bar_thickness">Status Bar thickness</string>
+    <string name="side_padding">Side padding</string>
+    <string name="navigation_bar">Navigation Bar</string>
+    <string name="enable_navigation_bar">Enable Navigation Bar</string>
+    <string name="navigation_bar_thickness">Navigation Bar thickness</string>
+    <string name="keyboard_arrow">Keyboard arrow</string>
+    <string name="keyboard_arrow_summary">Back turns into a hide-keyboard arrow while the keyboard is open</string>
+    <string name="hide_in_fullscreen">Hide in fullscreen apps</string>
+    <string name="hide_in_fullscreen_summary">Hide it while an app (video, game) hides the system bars</string>
+    <string name="fullscreen_debug">Fullscreen detection toasts</string>
+    <string name="fullscreen_debug_summary">Shows what the detection measures, for troubleshooting</string>
+    <string name="fullscreen_method">Fullscreen detection method</string>
+    <string name="theme">Theme</string>
+</resources>

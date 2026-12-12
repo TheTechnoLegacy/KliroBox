@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <CheckBoxPreference android:title="@string/enable_navigation_bar" android:key="nav_bar_enabled" android:defaultValue="true" />
+    <com.techno.technoui.SeekBarPreference android:title="@string/navigation_bar_thickness" android:key="nav_bar_thickness" android:dependency="nav_bar_enabled" android:defaultValue="48" />
+    <CheckBoxPreference android:title="Use system landscape height" android:key="nav_bar_system_landscape" android:summary="Use the system navigation bar size in landscape instead of the thickness above" android:dependency="nav_bar_enabled" android:defaultValue="false" />
+    <CheckBoxPreference android:title="Swap Back and Recents" android:key="nav_bar_swap" android:summary="Put the Recents button on the left (top in landscape) and the Back button on the right (bottom in landscape)" android:dependency="nav_bar_enabled" android:defaultValue="false" />
+    <CheckBoxPreference android:title="@string/keyboard_arrow" android:key="nav_bar_ime_arrow" android:summary="@string/keyboard_arrow_summary" android:dependency="nav_bar_enabled" android:defaultValue="true" />
+    <CheckBoxPreference android:title="@string/hide_in_fullscreen" android:key="nav_bar_hide_fullscreen" android:summary="@string/hide_in_fullscreen_summary" android:dependency="nav_bar_enabled" android:defaultValue="true" />
+</PreferenceScreen>

@@ -1,0 +1,33 @@
+.class Lcom/techno/technoui/VolumePanel$1;
+.super Ljava/lang/Object;
+.implements Ljava/lang/Runnable;
+.source "VolumePanel.java"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Lcom/techno/technoui/VolumePanel;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 0
+  name = null
+.end annotation
+
+.field final synthetic this$0:Lcom/techno/technoui/VolumePanel;
+
+.method constructor <init>(Lcom/techno/technoui/VolumePanel;)V
+  .registers 2
+  .prologue
+  .line 61
+    iput-object p1, p0, Lcom/techno/technoui/VolumePanel$1;->this$0:Lcom/techno/technoui/VolumePanel;
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+
+.method public run()V
+  .registers 2
+  .prologue
+  .line 64
+    iget-object v0, p0, Lcom/techno/technoui/VolumePanel$1;->this$0:Lcom/techno/technoui/VolumePanel;
+    invoke-virtual { v0 }, Lcom/techno/technoui/VolumePanel;->fadeOut()V
+  .line 65
+    return-void
+.end method

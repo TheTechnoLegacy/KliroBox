@@ -1,0 +1,2 @@
+package com.techno.technoui;
+public interface UiTheme { void attach(android.accessibilityservice.AccessibilityService s); void detach(); void onConfigurationChanged(); void onImeVisibilityChanged(boolean b); void onNotificationPosted(android.service.notification.StatusBarNotification n); void onNotificationRemoved(android.service.notification.StatusBarNotification n); void onNotificationsChanged(android.service.notification.StatusBarNotification[] n); void onWindowsChanged(); }

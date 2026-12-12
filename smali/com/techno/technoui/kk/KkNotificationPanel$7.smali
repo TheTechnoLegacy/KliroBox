@@ -1,0 +1,59 @@
+.class Lcom/techno/technoui/kk/KkNotificationPanel$7;
+.super Ljava/lang/Object;
+.source "JbNotificationPanel.java"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/techno/technoui/kk/KkNotificationPanel;->clearAll()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic this$0:Lcom/techno/technoui/kk/KkNotificationPanel;
+
+
+# direct methods
+.method constructor <init>(Lcom/techno/technoui/kk/KkNotificationPanel;)V
+    .locals 0
+
+    .prologue
+    .line 695
+    iput-object p1, p0, Lcom/techno/technoui/kk/KkNotificationPanel$7;->this$0:Lcom/techno/technoui/kk/KkNotificationPanel;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .locals 2
+
+    .prologue
+    .line 697
+    iget-object v0, p0, Lcom/techno/technoui/kk/KkNotificationPanel$7;->this$0:Lcom/techno/technoui/kk/KkNotificationPanel;
+
+    invoke-static {v0}, Lcom/techno/technoui/kk/KkNotificationPanel;->access$400(Lcom/techno/technoui/kk/KkNotificationPanel;)Lcom/techno/technoui/kk/KkNotificationRowLayout;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Lcom/techno/technoui/kk/KkNotificationRowLayout;->setViewRemoval(Z)V
+
+    .line 698
+    invoke-static {}, Lcom/techno/technoui/UiNotificationListener;->cancelAll()V
+
+    .line 699
+    return-void
+.end method

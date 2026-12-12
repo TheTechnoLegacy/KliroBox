@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <CheckBoxPreference android:title="Use Low Battery Screen" android:key="use_low_battery" android:defaultValue="false" />
+    <ListPreference android:entries="@array/lb_style_entries" android:title="Style" android:key="low_battery_style" android:summary="%s" android:defaultValue="android_4x" android:dialogTitle="Style" android:entryValues="@array/lb_style_values" />
+    <Preference android:title="Test the Dialog" android:key="test_low_battery" android:summary="Show the low battery dialog now" />
+</PreferenceScreen>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Preference android:icon="@drawable/st_ic_notifications" android:layout="@layout/settings_header_item" android:title="@string/notifications">
+        <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.NotificationSettingsActivity" />
+    </Preference>
+    <Preference android:icon="@drawable/st_ic_display" android:layout="@layout/settings_header_item" android:title="System Bar" android:key="system_bar">
+        <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.SystemBarSettingsActivity" />
+    </Preference>
+    <Preference android:icon="@drawable/st_ic_cell_standby" android:layout="@layout/settings_header_item" android:title="Quick Settings" android:key="qs_menu">
+        <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.qs.QsMenuActivity" />
+    </Preference>
+    <Preference android:icon="@drawable/st_ic_applications" android:layout="@layout/settings_header_item" android:title="Recents" android:key="recents">
+        <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.rc.RcSettingsActivity" />
+    </Preference>
+    <Preference android:icon="@drawable/st_ic_sound" android:layout="@layout/settings_header_item" android:title="Volume Panel" android:key="volume_panel_menu">
+        <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.VolumeSettingsActivity" />
+    </Preference>
+    <Preference android:icon="@drawable/st_ic_battery" android:layout="@layout/settings_header_item" android:title="Low Battery Screen" android:key="low_battery_menu">
+        <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.LowBatterySettingsActivity" />
+    </Preference>
+</PreferenceScreen>

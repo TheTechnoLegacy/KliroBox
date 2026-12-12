@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Preference android:title="Back up settings" android:key="backup_now" android:summary="Save all LegacyBox settings (and your custom font) to a .zip file" />
+    <Preference android:title="Restore settings" android:key="restore_now" android:summary="Load a LegacyBox backup (.zip) or a backup from the older TechnoUI v1.5 (.json). Zip restores replace all current settings; old-version restores only update the settings they contain" />
+</PreferenceScreen>

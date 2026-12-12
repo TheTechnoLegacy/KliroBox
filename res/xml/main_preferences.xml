@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/activation">
+        <Preference android:icon="@drawable/st_ic_accessibility" android:layout="@layout/settings_header_item" android:title="@string/activate">
+            <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.ActivateActivity" />
+        </Preference>
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/customization">
+        <ListPreference android:icon="@drawable/st_ic_display" android:entries="@array/theme_entries" android:layout="@layout/settings_header_item" android:title="@string/theme" android:key="theme" android:summary="%s" android:defaultValue="android_40" android:dialogTitle="@string/theme" android:entryValues="@array/theme_values" />
+        <Preference android:icon="@drawable/st_ic_notifications" android:layout="@layout/settings_header_item" android:title="Interface">
+            <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.qs.InterfaceActivity" />
+        </Preference>
+        <Preference android:icon="@drawable/st_ic_language" android:layout="@layout/settings_header_item" android:title="Add custom font">
+            <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.FontSettingsActivity" />
+        </Preference>
+    </PreferenceCategory>
+    <PreferenceCategory android:title="Others">
+        <Preference android:icon="@drawable/st_ic_backup" android:layout="@layout/settings_header_item" android:title="Backup &amp; Restore">
+            <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.bk.BackupActivity" />
+        </Preference>
+        <Preference android:icon="@drawable/st_ic_about" android:layout="@layout/settings_header_item" android:title="About">
+            <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.bk.AboutActivity" />
+        </Preference>
+    </PreferenceCategory>
+</PreferenceScreen>

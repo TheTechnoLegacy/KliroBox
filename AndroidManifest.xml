@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="23" android:compileSdkVersionCodename="6.0-2438415" package="com.techno.technoui" platformBuildVersionCode="30" platformBuildVersionName="11">
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"/>
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <application android:icon="@drawable/ic_launcher" android:label="@string/app_name" android:theme="@android:style/Theme.Holo">
+        <meta-data android:name="xposedmodule" android:value="true"/>
+        <meta-data android:name="xposeddescription" android:value="Hides System UI status bar and navigation bar icons for LegacyBox (Root transparency)"/>
+        <meta-data android:name="xposedminversion" android:value="53"/>
+        <activity android:exported="true" android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="@string/activate" android:name=".ActivateActivity"/>
+        <activity android:label="@string/notifications" android:name=".NotificationSettingsActivity"/>
+        <activity android:label="@string/status_bar" android:name=".StatusBarSettingsActivity"/>
+        <activity android:label="System Bar" android:name=".SystemBarSettingsActivity"/>
+        <activity android:label="Quick settings" android:name="com.techno.technoui.qs.QsSettingsActivity"/>
+        <activity android:label="Interface" android:name="com.techno.technoui.qs.InterfaceActivity"/>
+        <activity android:label="Quick Settings" android:name="com.techno.technoui.qs.QsMenuActivity"/>
+        <activity android:label="Recents" android:name="com.techno.technoui.rc.RcSettingsActivity"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:launchMode="singleInstance" android:name="com.techno.technoui.rc.RcActivity" android:noHistory="true" android:taskAffinity="" android:theme="@android:style/Theme.Holo.Wallpaper.NoTitleBar"/>
+        <activity android:label="Add custom font" android:name=".FontSettingsActivity"/>
+        <activity android:label="Backup &amp; Restore" android:name=".bk.BackupActivity"/>
+        <activity android:label="About" android:name=".bk.AboutActivity"/>
+        <activity android:label="Volume Panel" android:name=".VolumeSettingsActivity"/>
+        <activity android:label="Low Battery Screen" android:name=".LowBatterySettingsActivity"/>
+        <activity android:label="@string/navigation_bar" android:name=".NavigationBarSettingsActivity"/>
+        <service android:exported="true" android:label="@string/app_name" android:name=".UiAccessibilityService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService"/>
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_service_config"/>
+        </service>
+        <service android:exported="true" android:label="@string/app_name" android:name=".UiNotificationListener" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService"/>
+            </intent-filter>
+        </service>
+    </application>
+</manifest>
