@@ -44,11 +44,13 @@
     </string-array>
     <string-array name="lb_style_entries">
         <item>Android 4.x</item>
+        <item>Android 3.x</item>
         <item>Android 2.3</item>
         <item>Android 1.0 - 2.2</item>
     </string-array>
     <string-array name="lb_style_values">
         <item>android_4x</item>
+        <item>android_3x</item>
         <item>android_23</item>
         <item>android_10_22</item>
     </string-array>
@@ -129,5 +131,45 @@
     <string-array name="recents_style_values">
         <item>22</item>
         <item>21</item>
+    </string-array>
+    <string-array name="lb_sound_entries">
+        <item>Automatic (match style)</item>
+        <item>Android 2.2 / 2.3</item>
+        <item>Android 3.x</item>
+        <item>Android 4.0</item>
+        <item>Android 4.4</item>
+        <item>Android 5.x</item>
+        <item>System sound</item>
+        <item>Silent</item>
+    </string-array>
+    <string-array name="lb_sound_values">
+        <item>auto</item>
+        <item>a22</item>
+        <item>a32</item>
+        <item>a40</item>
+        <item>a44</item>
+        <item>a51</item>
+        <item>system</item>
+        <item>none</item>
+    </string-array>
+    <string-array name="snd_mode_entries">
+        <item>Off</item>
+        <item>Default (from sound set)</item>
+        <item>Custom file...</item>
+    </string-array>
+    <string-array name="snd_mode_values">
+        <item>off</item>
+        <item>default</item>
+        <item>custom</item>
+    </string-array>
+    <string-array name="snd_pack_entries">
+        <item>Android 2.3</item>
+        <item>Android 4.x (4.0 - 4.4)</item>
+        <item>Android 5.x</item>
+    </string-array>
+    <string-array name="snd_pack_values">
+        <item>a23</item>
+        <item>a44</item>
+        <item>a51</item>
     </string-array>
 </resources>

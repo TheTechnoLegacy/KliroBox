@@ -19,4 +19,7 @@
     <Preference android:icon="@drawable/st_ic_battery" android:layout="@layout/settings_header_item" android:title="Low Battery Screen" android:key="low_battery_menu">
         <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.LowBatterySettingsActivity" />
     </Preference>
+    <Preference android:icon="@drawable/st_ic_sound" android:layout="@layout/settings_header_item" android:title="Sounds" android:key="sounds_menu">
+        <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.bk.SoundsActivity" />
+    </Preference>
 </PreferenceScreen>

@@ -10,6 +10,10 @@
 
 .field static dim:Z = false
 
+.field static forceOpaque:Z = false
+
+.field static sBar:Landroid/view/View;
+
 .field static hidden:Z = true
 
 
@@ -43,6 +47,17 @@
 
     move-result v0
 
+    if-nez p2, :cond_fo
+
+    sput-object p0, Lcom/techno/technoui/SysBar;->sBar:Landroid/view/View;
+
+    sget-boolean v1, Lcom/techno/technoui/SysBar;->forceOpaque:Z
+
+    if-eqz v1, :cond_fo
+
+    const/4 v0, 0x0
+
+    :cond_fo
     xor-int/lit8 v1, v0, 0x1
 
     sput-boolean v1, Lcom/techno/technoui/SysBar;->dim:Z
@@ -674,6 +689,19 @@
 
     move-result v0
 
+    iget-object v1, p0, Lcom/techno/technoui/SysBar;->bar:Landroid/view/View;
+
+    sget-object v2, Lcom/techno/technoui/SysBar;->sBar:Landroid/view/View;
+
+    if-ne v1, v2, :cond_nf
+
+    sget-boolean v2, Lcom/techno/technoui/SysBar;->forceOpaque:Z
+
+    if-eqz v2, :cond_nf
+
+    const/4 v0, 0x0
+
+    :cond_nf
     xor-int/lit8 v0, v0, 0x1
 
     sput-boolean v0, Lcom/techno/technoui/SysBar;->dim:Z
@@ -829,4 +857,68 @@
     move-result v0
 
     return v0
+.end method
+
+.method public static auto(Z)V
+    .locals 4
+
+    sget-boolean v0, Lcom/techno/technoui/SysBar;->forceOpaque:Z
+
+    if-ne v0, p0, :cond_0
+
+    return-void
+
+    :cond_0
+    sput-boolean p0, Lcom/techno/technoui/SysBar;->forceOpaque:Z
+
+    sget-object v0, Lcom/techno/technoui/SysBar;->sBar:Landroid/view/View;
+
+    sget-object v1, Lcom/techno/technoui/SysBar;->ctx:Landroid/content/Context;
+
+    if-eqz v0, :cond_3
+
+    if-nez v1, :cond_1
+
+    return-void
+
+    :cond_1
+    invoke-static {v1}, Lcom/techno/technoui/ics/IcsSettings;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v2
+
+    const-string v3, "system_bar_transparent"
+
+    const/4 v1, 0x0
+
+    invoke-interface {v2, v3, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v2
+
+    if-eqz p0, :cond_2
+
+    const/4 v2, 0x0
+
+    :cond_2
+    xor-int/lit8 v3, v2, 0x1
+
+    sput-boolean v3, Lcom/techno/technoui/SysBar;->dim:Z
+
+    if-eqz v2, :cond_4
+
+    const v1, 0x7f0203c6
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundResource(I)V
+
+    goto :goto_0
+
+    :cond_4
+    const/high16 v1, -0x1000000
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    :goto_0
+    invoke-static {v0}, Lcom/techno/technoui/SysBar;->walk(Landroid/view/View;)V
+
+    :cond_3
+    return-void
 .end method

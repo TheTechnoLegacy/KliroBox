@@ -12,7 +12,7 @@ packageInfo:
   forcedPackageId: 127
   renameManifestPackage: null
 versionInfo:
-  versionCode: 278
+  versionCode: 286
   versionName: 2.0
 resourcesAreCompressed: false
 sharedLibrary: false
@@ -20,3 +20,4 @@ sparseResources: false
 doNotCompress:
 - resources.arsc
 - png
+- ogg

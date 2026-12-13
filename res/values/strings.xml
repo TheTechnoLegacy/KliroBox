@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">LegacyBox</string>
+    <string name="app_name">KliroBox</string>
     <string name="accessibility_description">Draws the ported System UI (status bar, navigation bar) as an overlay and performs back, home, recents and notification shade actions.</string>
     <string name="activation">Activation</string>
     <string name="activate">Activate</string>

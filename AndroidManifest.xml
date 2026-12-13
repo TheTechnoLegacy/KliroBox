@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="23" android:compileSdkVersionCodename="6.0-2438415" package="com.techno.technoui" platformBuildVersionCode="30" platformBuildVersionName="11">
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"/>
     <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES"/>
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
@@ -13,7 +14,7 @@
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
     <application android:icon="@drawable/ic_launcher" android:label="@string/app_name" android:theme="@android:style/Theme.Holo">
         <meta-data android:name="xposedmodule" android:value="true"/>
-        <meta-data android:name="xposeddescription" android:value="Hides System UI status bar and navigation bar icons for LegacyBox (Root transparency)"/>
+        <meta-data android:name="xposeddescription" android:value="Hides System UI status bar and navigation bar icons for KliroBox (Root transparency)"/>
         <meta-data android:name="xposedminversion" android:value="53"/>
         <activity android:exported="true" android:name=".MainActivity">
             <intent-filter>
@@ -32,6 +33,7 @@
         <activity android:excludeFromRecents="true" android:exported="false" android:launchMode="singleInstance" android:name="com.techno.technoui.rc.RcActivity" android:noHistory="true" android:taskAffinity="" android:theme="@android:style/Theme.Holo.Wallpaper.NoTitleBar"/>
         <activity android:label="Add custom font" android:name=".FontSettingsActivity"/>
         <activity android:label="Backup &amp; Restore" android:name=".bk.BackupActivity"/>
+        <activity android:label="Sounds" android:name=".bk.SoundsActivity"/>
         <activity android:label="About" android:name=".bk.AboutActivity"/>
         <activity android:label="Volume Panel" android:name=".VolumeSettingsActivity"/>
         <activity android:label="Low Battery Screen" android:name=".LowBatterySettingsActivity"/>

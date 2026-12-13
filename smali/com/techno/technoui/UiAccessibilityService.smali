@@ -347,6 +347,10 @@
 .method public onAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
     .locals 3
 
+    invoke-static {p1}, Lcom/techno/technoui/bk/SoundFx;->onEvent(Landroid/view/accessibility/AccessibilityEvent;)V
+
+    invoke-static {p0, p1}, Lcom/techno/technoui/kk/KkAuto;->onEvent(Landroid/content/Context;Landroid/view/accessibility/AccessibilityEvent;)V
+
     invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityEvent;->getEventType()I
 
     move-result v0
@@ -561,6 +565,8 @@
 
     invoke-static {p0}, Lcom/techno/technoui/LowBattery;->start(Landroid/accessibilityservice/AccessibilityService;)V
 
+    invoke-static {p0}, Lcom/techno/technoui/bk/SoundFx;->start(Landroid/content/Context;)V
+
     return-void
 .end method
 
@@ -569,6 +575,8 @@
 
     .prologue
     invoke-static {}, Lcom/techno/technoui/LowBattery;->stop()V
+
+    invoke-static {}, Lcom/techno/technoui/bk/SoundFx;->stop()V
 
     iget-object v0, p0, Lcom/techno/technoui/UiAccessibilityService;->prefListener:Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;
 

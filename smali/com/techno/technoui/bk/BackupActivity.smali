@@ -411,7 +411,7 @@
     invoke-virtual { v1, v2 }, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
   .line 48
     const-string v2, "android.intent.extra.TITLE"
-    const-string v3, "LegacyBox-backup.zip"
+    const-string v3, "KliroBox-backup.zip"
     invoke-virtual { v1, v2, v3 }, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
   .line 49
     const/16 v2, 71
@@ -547,7 +547,7 @@
     if-nez v0, :L5
   .line 167
     new-instance v0, Ljava/lang/Exception;
-    const-string v1, "not a LegacyBox backup"
+    const-string v1, "not a KliroBox backup"
     invoke-direct { v0, v1 }, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
     throw v0
   :L5
@@ -708,7 +708,7 @@
     if-nez v3, :L0
   .line 211
     new-instance v0, Ljava/lang/Exception;
-    const-string v1, "not a LegacyBox / TechnoUI backup"
+    const-string v1, "not a KliroBox / TechnoUI backup"
     invoke-direct { v0, v1 }, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
     throw v0
   :L0

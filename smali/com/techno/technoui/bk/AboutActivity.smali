@@ -158,7 +158,7 @@
     const-string v2, "Legal information"
     invoke-virtual { v1, v2 }, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
     move-result-object v1
-    const-string v2, "LegacyBox re-creates the look of older Android system interfaces.\n\nArtwork, layouts and behaviour are based on the Android Open Source Project, licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).\n\nAndroid is a trademark of Google LLC. This app is not affiliated with or endorsed by Google."
+    const-string v2, "KliroBox re-creates the look of older Android system interfaces.\n\nArtwork, layouts and behaviour are based on the Android Open Source Project, licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).\n\nAndroid is a trademark of Google LLC. This app is not affiliated with or endorsed by Google."
   .line 86
     invoke-virtual { v1, v2 }, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
     move-result-object v1

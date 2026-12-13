@@ -68,7 +68,7 @@
 
     iput-object v1, p0, Lcom/techno/technoui/kk/KkQuickSettings;->txts:[Landroid/widget/TextView;
 
-    const/4 v0, 0x1
+    const/4 v0, 0x2
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setOverScrollMode(I)V
 
@@ -537,6 +537,11 @@
     move-result-object v1
 
     invoke-virtual {v4, v1}, Landroid/widget/SeekBar;->setThumb(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v4, v1}, Landroid/widget/SeekBar;->setSplitTrack(Z)V
+
 
     invoke-virtual {v0, v2}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
@@ -2199,6 +2204,10 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v3}, Landroid/view/View;->setSoundEffectsEnabled(Z)V
+
     iget-object v2, p0, Lcom/techno/technoui/kk/KkQuickSettings;->brightBar:Landroid/widget/LinearLayout;
 
     const/4 v3, 0x0
@@ -2215,27 +2224,32 @@
 
     move-result v3
 
-    invoke-virtual {v2}, Landroid/view/View;->getPaddingLeft()I
+    new-instance v8, Landroid/graphics/Rect;
 
-    move-result v4
+    invoke-direct {v8}, Landroid/graphics/Rect;-><init>()V
+
+    invoke-virtual {v2}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_nobg
+
+    invoke-virtual {v4, v8}, Landroid/graphics/drawable/Drawable;->getPadding(Landroid/graphics/Rect;)Z
+
+    :cond_nobg
+    iget v4, v8, Landroid/graphics/Rect;->left:I
 
     add-int/2addr v4, v3
 
-    invoke-virtual {v2}, Landroid/view/View;->getPaddingTop()I
-
-    move-result v5
+    iget v5, v8, Landroid/graphics/Rect;->top:I
 
     add-int/2addr v5, v3
 
-    invoke-virtual {v2}, Landroid/view/View;->getPaddingRight()I
-
-    move-result v6
+    iget v6, v8, Landroid/graphics/Rect;->right:I
 
     add-int/2addr v6, v3
 
-    invoke-virtual {v2}, Landroid/view/View;->getPaddingBottom()I
-
-    move-result v7
+    iget v7, v8, Landroid/graphics/Rect;->bottom:I
 
     add-int/2addr v7, v3
 

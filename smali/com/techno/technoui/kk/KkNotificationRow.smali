@@ -2,6 +2,9 @@
 .super Landroid/widget/RelativeLayout;
 .source "JbNotificationRow.java"
 
+.implements Lcom/techno/technoui/kk/KkTpl$Sink;
+.implements Lcom/techno/technoui/kk/KkTpl$Exp;
+
 
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
@@ -24,6 +27,12 @@
 
 
 # instance fields
+.field private expanded:Z
+
+.field private userExpanded:Z
+
+.field private pinch:Lcom/techno/technoui/kk/KkPinch;
+
 .field private final content:Landroid/widget/LinearLayout;
 
 .field private final density:F
@@ -303,6 +312,8 @@
 
     invoke-virtual {p0, v1}, Lcom/techno/technoui/kk/KkNotificationRow;->bringChildToFront(Landroid/view/View;)V
 
+    invoke-direct {p0}, Lcom/techno/technoui/kk/KkNotificationRow;->initX()V
+
     return-void
 .end method
 
@@ -555,461 +566,29 @@
 .end method
 
 .method private buildDefaultContent(Landroid/os/Bundle;Landroid/app/Notification;Landroid/graphics/drawable/Drawable;)V
-    .locals 8
-
-    .prologue
-    .line 172
-    const/high16 v0, 0x41000000    # 8.0f
-
-    iget v1, p0, Lcom/techno/technoui/kk/KkNotificationRow;->density:F
-
-    mul-float/2addr v0, v1
-
-    invoke-static {v0}, Ljava/lang/Math;->round(F)I
-
-    move-result v0
-
-    .line 173
-    const/high16 v1, 0x41000000    # 8.0f
-
-    iget v2, p0, Lcom/techno/technoui/kk/KkNotificationRow;->density:F
-
-    mul-float/2addr v1, v2
-
-    invoke-static {v1}, Ljava/lang/Math;->round(F)I
-
-    move-result v1
-
-    .line 175
-    new-instance v2, Landroid/widget/LinearLayout;
-
-    iget-object v3, p0, Lcom/techno/technoui/kk/KkNotificationRow;->service:Landroid/accessibilityservice/AccessibilityService;
-
-    invoke-direct {v2, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 176
-    const/4 v3, 0x1
-
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 177
-    const/4 v3, 0x0
-
-    const/4 v4, 0x0
-
-    invoke-virtual {v2, v0, v1, v0, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 178
-    iget-object v0, p0, Lcom/techno/technoui/kk/KkNotificationRow;->content:Landroid/widget/LinearLayout;
-
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v4, -0x1
-
-    const/4 v5, -0x2
-
-    invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 182
-    new-instance v3, Landroid/widget/LinearLayout;
+    .locals 9
 
     iget-object v0, p0, Lcom/techno/technoui/kk/KkNotificationRow;->service:Landroid/accessibilityservice/AccessibilityService;
 
-    invoke-direct {v3, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    iget-object v1, p0, Lcom/techno/technoui/kk/KkNotificationRow;->sbn:Landroid/service/notification/StatusBarNotification;
 
-    .line 183
-    const/4 v0, 0x0
+    invoke-direct {p0, v1}, Lcom/techno/technoui/kk/KkNotificationRow;->packageContext(Landroid/service/notification/StatusBarNotification;)Landroid/content/Context;
 
-    invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    move-result-object v1
 
-    .line 184
-    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+    iget-object v2, p0, Lcom/techno/technoui/kk/KkNotificationRow;->content:Landroid/widget/LinearLayout;
 
-    const/4 v4, -0x1
+    move-object v3, p2
 
-    const/4 v5, -0x2
+    move-object v4, p1
 
-    invoke-direct {v0, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    move-object v5, p3
 
-    invoke-virtual {v2, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    iget-boolean v6, p0, Lcom/techno/technoui/kk/KkNotificationRow;->expanded:Z
 
-    .line 187
-    const-string v0, "android.title"
+    move-object v7, p0
 
-    invoke-virtual {p1, v0}, Landroid/os/Bundle;->getCharSequence(Ljava/lang/String;)Ljava/lang/CharSequence;
-
-    move-result-object v0
-
-    .line 188
-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result v4
-
-    if-eqz v4, :cond_0
-
-    iget-object v0, p2, Landroid/app/Notification;->tickerText:Ljava/lang/CharSequence;
-
-    .line 189
-    :cond_0
-    const/16 v4, 0x12
-
-    const/4 v5, -0x1
-
-    const/4 v6, 0x1
-
-    invoke-direct {p0, v4, v5, v6}, Lcom/techno/technoui/kk/KkNotificationRow;->text(IIZ)Landroid/widget/TextView;
-
-    move-result-object v4
-
-    .line 190
-    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 191
-    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v5, 0x0
-
-    const/4 v6, -0x2
-
-    const/high16 v7, 0x3f800000    # 1.0f
-
-    invoke-direct {v0, v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v3, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 194
-    iget-wide v4, p2, Landroid/app/Notification;->when:J
-
-    const-wide/16 v6, 0x0
-
-    cmp-long v0, v4, v6
-
-    if-lez v0, :cond_1
-
-    const-string v0, "android.showWhen"
-
-    const/4 v4, 0x1
-
-    invoke-virtual {p1, v0, v4}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    .line 195
-    const/16 v0, 0xc
-
-    const v4, -0x666667
-
-    const/4 v5, 0x0
-
-    invoke-direct {p0, v0, v4, v5}, Lcom/techno/technoui/kk/KkNotificationRow;->text(IIZ)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    .line 196
-    const/16 v4, 0x11
-
-    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 197
-    const/4 v4, 0x0
-
-    const/4 v5, 0x0
-
-    const/4 v6, 0x0
-
-    invoke-virtual {v0, v1, v4, v5, v6}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 198
-    iget-wide v4, p2, Landroid/app/Notification;->when:J
-
-    invoke-direct {p0, v4, v5}, Lcom/techno/technoui/kk/KkNotificationRow;->timeText(J)Ljava/lang/CharSequence;
-
-    move-result-object v4
-
-    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 199
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v5, -0x2
-
-    const/4 v6, -0x2
-
-    invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 201
-    const/16 v5, 0x11
-
-    iput v5, v4, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
-
-    .line 202
-    invoke-virtual {v3, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 206
-    :cond_1
-    new-instance v3, Landroid/widget/LinearLayout;
-
-    iget-object v0, p0, Lcom/techno/technoui/kk/KkNotificationRow;->service:Landroid/accessibilityservice/AccessibilityService;
-
-    invoke-direct {v3, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 207
-    const/4 v0, 0x0
-
-    invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 208
-    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v4, -0x1
-
-    const/4 v5, -0x2
-
-    invoke-direct {v0, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v2, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 211
-    const/16 v0, 0xe
-
-    const v4, -0x666667
-
-    const/4 v5, 0x0
-
-    invoke-direct {p0, v0, v4, v5}, Lcom/techno/technoui/kk/KkNotificationRow;->text(IIZ)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    .line 212
-    const-string v4, "android.text"
-
-    invoke-virtual {p1, v4}, Landroid/os/Bundle;->getCharSequence(Ljava/lang/String;)Ljava/lang/CharSequence;
-
-    move-result-object v4
-
-    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 213
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v5, 0x0
-
-    const/4 v6, -0x2
-
-    const/high16 v7, 0x3f800000    # 1.0f
-
-    invoke-direct {v4, v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    .line 215
-    const/16 v5, 0x11
-
-    iput v5, v4, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
-
-    .line 216
-    invoke-virtual {v3, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 218
-    const-string v0, "android.infoText"
-
-    invoke-virtual {p1, v0}, Landroid/os/Bundle;->getCharSequence(Ljava/lang/String;)Ljava/lang/CharSequence;
-
-    move-result-object v0
-
-    .line 219
-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result v4
-
-    if-eqz v4, :cond_2
-
-    iget v4, p2, Landroid/app/Notification;->number:I
-
-    if-lez v4, :cond_2
-
-    iget v0, p2, Landroid/app/Notification;->number:I
-
-    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 220
-    :cond_2
-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result v4
-
-    if-nez v4, :cond_3
-
-    .line 221
-    const/16 v4, 0xc
-
-    const v5, -0x666667
-
-    const/4 v6, 0x0
-
-    invoke-direct {p0, v4, v5, v6}, Lcom/techno/technoui/kk/KkNotificationRow;->text(IIZ)Landroid/widget/TextView;
-
-    move-result-object v4
-
-    .line 222
-    const/16 v5, 0x11
-
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 223
-    const/4 v5, 0x0
-
-    const/4 v6, 0x0
-
-    const/4 v7, 0x0
-
-    invoke-virtual {v4, v1, v5, v6, v7}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 224
-    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 225
-    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v5, -0x2
-
-    const/4 v6, -0x2
-
-    invoke-direct {v0, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v3, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 229
-    :cond_3
-    if-eqz p3, :cond_4
-
-    .line 230
-    new-instance v0, Landroid/widget/ImageView;
-
-    iget-object v4, p0, Lcom/techno/technoui/kk/KkNotificationRow;->service:Landroid/accessibilityservice/AccessibilityService;
-
-    invoke-direct {v0, v4}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
-
-    .line 231
-    sget-object v4, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
-
-    invoke-virtual {v0, v4}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
-
-    .line 232
-    const/4 v4, 0x0
-
-    const/4 v5, 0x0
-
-    const/4 v6, 0x0
-
-    invoke-virtual {v0, v1, v4, v5, v6}, Landroid/widget/ImageView;->setPadding(IIII)V
-
-    .line 233
-    invoke-virtual {v0, p3}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 234
-    const v1, 0x3f19999a    # 0.6f
-
-    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setAlpha(F)V
-
-    .line 235
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v4, 0x41c00000    # 24.0f
-
-    invoke-direct {p0, v4}, Lcom/techno/technoui/kk/KkNotificationRow;->px(F)I
-
-    move-result v4
-
-    const/high16 v5, 0x41800000    # 16.0f
-
-    invoke-direct {p0, v5}, Lcom/techno/technoui/kk/KkNotificationRow;->px(F)I
-
-    move-result v5
-
-    invoke-direct {v1, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    const/16 v4, 0x10
-
-    iput v4, v1, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
-
-    invoke-virtual {v3, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 240
-    :cond_4
-    const-string v0, "android.progressMax"
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p1, v0, v1}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
-
-    move-result v0
-
-    .line 241
-    const-string v1, "android.progressIndeterminate"
-
-    const/4 v3, 0x0
-
-    invoke-virtual {p1, v1, v3}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v1
-
-    .line 242
-    if-gtz v0, :cond_5
-
-    if-eqz v1, :cond_7
-
-    .line 243
-    :cond_5
-    new-instance v3, Landroid/widget/ProgressBar;
-
-    iget-object v4, p0, Lcom/techno/technoui/kk/KkNotificationRow;->service:Landroid/accessibilityservice/AccessibilityService;
-
-    const/4 v5, 0x0
-
-    const v6, 0x1010078
-
-    invoke-direct {v3, v4, v5, v6}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-
-    .line 244
-    invoke-virtual {v3, v1}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
-
-    .line 245
-    if-nez v1, :cond_6
-
-    .line 246
-    invoke-virtual {v3, v0}, Landroid/widget/ProgressBar;->setMax(I)V
-
-    .line 247
-    const-string v0, "android.progress"
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p1, v0, v1}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
-
-    move-result v0
-
-    invoke-virtual {v3, v0}, Landroid/widget/ProgressBar;->setProgress(I)V
-
-    .line 249
-    :cond_6
-    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v1, -0x1
-
-    const/4 v4, -0x2
-
-    invoke-direct {v0, v1, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v2, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 252
-    :cond_7
-    invoke-direct {p0, v2, p2}, Lcom/techno/technoui/kk/KkNotificationRow;->buildActions(Landroid/widget/LinearLayout;Landroid/app/Notification;)V
+    invoke-static/range {v0 .. v7}, Lcom/techno/technoui/kk/KkTpl;->build(Landroid/content/Context;Landroid/content/Context;Landroid/widget/LinearLayout;Landroid/app/Notification;Landroid/os/Bundle;Landroid/graphics/drawable/Drawable;ZLcom/techno/technoui/kk/KkTpl$Sink;)Z
 
     return-void
 .end method
@@ -1330,7 +909,17 @@
     .line 155
     iget-object v0, v8, Landroid/app/Notification;->contentView:Landroid/widget/RemoteViews;
 
-    .line 156
+    iget-boolean v4, p0, Lcom/techno/technoui/kk/KkNotificationRow;->expanded:Z
+
+    if-eqz v4, :cond_nb
+
+    iget-object v4, v8, Landroid/app/Notification;->bigContentView:Landroid/widget/RemoteViews;
+
+    if-eqz v4, :cond_nb
+
+    move-object v0, v4
+
+    :cond_nb
     if-eqz v0, :cond_6
 
     .line 158
@@ -1503,4 +1092,160 @@
     const/4 v0, 0x0
 
     goto :goto_0
+.end method
+
+.method private initX()V
+    .locals 2
+
+    new-instance v0, Lcom/techno/technoui/kk/KkPinch;
+
+    iget-object v1, p0, Lcom/techno/technoui/kk/KkNotificationRow;->service:Landroid/accessibilityservice/AccessibilityService;
+
+    invoke-direct {v0, v1, p0}, Lcom/techno/technoui/kk/KkPinch;-><init>(Landroid/content/Context;Lcom/techno/technoui/kk/KkTpl$Exp;)V
+
+    iput-object v0, p0, Lcom/techno/technoui/kk/KkNotificationRow;->pinch:Lcom/techno/technoui/kk/KkPinch;
+
+    return-void
+.end method
+
+.method public action(Landroid/app/PendingIntent;)V
+    .locals 2
+
+    iget-object v0, p0, Lcom/techno/technoui/kk/KkNotificationRow;->host:Lcom/techno/technoui/kk/KkNotificationRow$Host;
+
+    iget-object v1, p0, Lcom/techno/technoui/kk/KkNotificationRow;->sbn:Landroid/service/notification/StatusBarNotification;
+
+    invoke-interface {v0, v1, p1}, Lcom/techno/technoui/kk/KkNotificationRow$Host;->onActionClicked(Landroid/service/notification/StatusBarNotification;Landroid/app/PendingIntent;)V
+
+    return-void
+.end method
+
+.method public wantsExpanded()Z
+    .locals 2
+
+    iget-boolean v0, p0, Lcom/techno/technoui/kk/KkNotificationRow;->expanded:Z
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/techno/technoui/kk/KkNotificationRow;->sbn:Landroid/service/notification/StatusBarNotification;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Landroid/service/notification/StatusBarNotification;->getNotification()Landroid/app/Notification;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/techno/technoui/kk/KkTpl;->canExpand(Landroid/app/Notification;)Z
+
+    move-result v0
+
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public setExpandedState(Z)V
+    .locals 3
+
+    iget-boolean v0, p0, Lcom/techno/technoui/kk/KkNotificationRow;->expanded:Z
+
+    if-ne v0, p1, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lcom/techno/technoui/kk/KkNotificationRow;->sbn:Landroid/service/notification/StatusBarNotification;
+
+    if-eqz v0, :cond_1
+
+    if-eqz p1, :cond_1
+
+    invoke-virtual {v0}, Landroid/service/notification/StatusBarNotification;->getNotification()Landroid/app/Notification;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/techno/technoui/kk/KkTpl;->canExpand(Landroid/app/Notification;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    return-void
+
+    :cond_1
+    iput-boolean p1, p0, Lcom/techno/technoui/kk/KkNotificationRow;->expanded:Z
+
+    iget-object v1, p0, Lcom/techno/technoui/kk/KkNotificationRow;->content:Landroid/widget/LinearLayout;
+
+    iget v2, p0, Lcom/techno/technoui/kk/KkNotificationRow;->density:F
+
+    invoke-static {v1, p1, v2}, Lcom/techno/technoui/kk/KkTpl;->setHeight(Landroid/view/View;ZF)V
+
+    if-eqz v0, :cond_2
+
+    invoke-virtual {p0, v0}, Lcom/techno/technoui/kk/KkNotificationRow;->bind(Landroid/service/notification/StatusBarNotification;)V
+
+    :cond_2
+    invoke-virtual {p0}, Lcom/techno/technoui/kk/KkNotificationRow;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_3
+
+    invoke-interface {v0}, Landroid/view/ViewParent;->requestLayout()V
+
+    :cond_3
+    return-void
+.end method
+
+.method public userExpand(Z)V
+    .locals 0
+
+    iput-boolean p1, p0, Lcom/techno/technoui/kk/KkNotificationRow;->userExpanded:Z
+
+    invoke-virtual {p0, p1}, Lcom/techno/technoui/kk/KkNotificationRow;->setExpandedState(Z)V
+
+    return-void
+.end method
+
+.method public autoExpand(Z)V
+    .locals 1
+
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p0, p1}, Lcom/techno/technoui/kk/KkNotificationRow;->setExpandedState(Z)V
+
+    return-void
+
+    :cond_0
+    iget-boolean v0, p0, Lcom/techno/technoui/kk/KkNotificationRow;->userExpanded:Z
+
+    if-nez v0, :cond_1
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Lcom/techno/technoui/kk/KkNotificationRow;->setExpandedState(Z)V
+
+    :cond_1
+    return-void
+.end method
+
+.method public dispatchTouchEvent(Landroid/view/MotionEvent;)Z
+    .locals 1
+
+    iget-object v0, p0, Lcom/techno/technoui/kk/KkNotificationRow;->pinch:Lcom/techno/technoui/kk/KkPinch;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0, p1}, Lcom/techno/technoui/kk/KkPinch;->feed(Landroid/view/MotionEvent;)V
+
+    :cond_0
+    invoke-super {p0, p1}, Landroid/widget/RelativeLayout;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
+
+    move-result v0
+
+    return v0
 .end method

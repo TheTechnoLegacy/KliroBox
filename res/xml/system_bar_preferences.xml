@@ -9,4 +9,5 @@
     </Preference>
     <ListPreference android:entries="@array/sysbar_method_entries" android:title="Transparency method" android:key="system_bar_method" android:summary="%s" android:defaultValue="root" android:dialogTitle="Transparency method" android:entryValues="@array/sysbar_method_values" />
     <CheckBoxPreference android:title="Transparency" android:key="system_bar_transparent" android:summary="On: shadow gradient background (Root also hides the real system bar icons). Off: solid black bars and the system icons show again." android:dependency="system_bar_method" android:defaultValue="false" />
+    <CheckBoxPreference android:title="Auto-switch like KitKat" android:key="kk_auto_opaque" android:summary="4.4 theme: keep the transparent bar only on the home screen, lock screen and apps that request a translucent status bar. Other apps get the solid black bar." android:dependency="system_bar_transparent" android:defaultValue="true" />
 </PreferenceScreen>

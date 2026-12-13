@@ -49,6 +49,14 @@
 
     if-nez v0, :cond_0
 
+    const-string v0, "kk_auto_opaque"
+
+    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
     const-string v0, "custom_font_ts"
 
     invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z

@@ -317,6 +317,10 @@
     :cond_1
     iget v5, p0, Lcom/techno/technoui/kk/KkNotificationRowLayout;->mRowHeight:I
 
+    invoke-static {v1, v5}, Lcom/techno/technoui/kk/KkH;->h(Landroid/view/View;I)I
+
+    move-result v5
+
     add-int/2addr v0, v5
 
     .line 103
@@ -572,6 +576,10 @@
     :cond_1
     iget v8, p0, Lcom/techno/technoui/kk/KkNotificationRowLayout;->mRowHeight:I
 
+    invoke-static {v7, v8}, Lcom/techno/technoui/kk/KkH;->h(Landroid/view/View;I)I
+
+    move-result v8
+
     int-to-float v8, v8
 
     mul-float/2addr v0, v8
@@ -627,6 +635,12 @@
 
 .method protected onMeasure(II)V
     .locals 7
+
+    invoke-static {p1}, Lcom/techno/technoui/kk/KkH;->w(I)V
+
+    iget-object v0, p0, Lcom/techno/technoui/kk/KkNotificationRowLayout;->mDisappearingViews:Ljava/util/HashMap;
+
+    invoke-static {p0, v0}, Lcom/techno/technoui/kk/KkH;->upd(Landroid/view/ViewGroup;Ljava/util/HashMap;)V
 
     .prologue
     const/16 v6, 0x8
@@ -684,12 +698,30 @@
     :cond_2
     iget v2, p0, Lcom/techno/technoui/kk/KkNotificationRowLayout;->mNumRows:I
 
-    if-eq v0, v2, :cond_3
+    if-ne v0, v2, :cond_chg
 
-    .line 243
+    invoke-virtual {p0}, Lcom/techno/technoui/kk/KkNotificationRowLayout;->getForcedHeight()I
+
+    move-result v2
+
+    iget v4, p0, Lcom/techno/technoui/kk/KkNotificationRowLayout;->mRowHeight:I
+
+    iget-object v5, p0, Lcom/techno/technoui/kk/KkNotificationRowLayout;->mDisappearingViews:Ljava/util/HashMap;
+
+    invoke-static {p0, v4, v5}, Lcom/techno/technoui/kk/KkH;->total(Landroid/view/ViewGroup;ILjava/util/HashMap;)I
+
+    move-result v4
+
+    if-eq v2, v4, :cond_3
+
+    :cond_chg
     iget v2, p0, Lcom/techno/technoui/kk/KkNotificationRowLayout;->mRowHeight:I
 
-    mul-int/2addr v2, v0
+    iget-object v4, p0, Lcom/techno/technoui/kk/KkNotificationRowLayout;->mDisappearingViews:Ljava/util/HashMap;
+
+    invoke-static {p0, v2, v4}, Lcom/techno/technoui/kk/KkH;->total(Landroid/view/ViewGroup;ILjava/util/HashMap;)I
+
+    move-result v2
 
     .line 245
     iput v0, p0, Lcom/techno/technoui/kk/KkNotificationRowLayout;->mNumRows:I
@@ -771,7 +803,19 @@
 
     .line 263
     :cond_5
-    invoke-virtual {v1, p1, v2}, Landroid/view/View;->measure(II)V
+    iget v4, p0, Lcom/techno/technoui/kk/KkNotificationRowLayout;->mRowHeight:I
+
+    invoke-static {v1, v4}, Lcom/techno/technoui/kk/KkH;->h(Landroid/view/View;I)I
+
+    move-result v4
+
+    const/high16 v5, 0x40000000    # 2.0f
+
+    invoke-static {v4, v5}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
+
+    move-result v4
+
+    invoke-virtual {v1, p1, v4}, Landroid/view/View;->measure(II)V
 
     goto :goto_4
 
