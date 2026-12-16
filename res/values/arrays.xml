@@ -172,4 +172,10 @@
         <item>a44</item>
         <item>a51</item>
     </string-array>
+    <string-array name="ls_style_entries">
+        <item>Android 4.2 - 4.3</item>
+    </string-array>
+    <string-array name="ls_style_values">
+        <item>android_42</item>
+    </string-array>
 </resources>

@@ -31,41 +31,41 @@
   .registers 10
   :L0
   .prologue
-  .line 116
+  .line 168
     invoke-virtual { p0 }, Landroid/view/View;->getContext()Landroid/content/Context;
     move-result-object v1
-  .line 117
+  .line 169
     invoke-static { v1 }, Lcom/techno/technoui/jb/JbTab;->dens(Landroid/content/Context;)F
     move-result v4
-  .line 118
+  .line 170
     const-string v1, "clock"
     invoke-static { p0, v1 }, Lcom/techno/technoui/jb/JbTab;->get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
     move-result-object v1
-  .line 119
+  .line 171
     const-string v2, "iconArea"
     invoke-static { p0, v2 }, Lcom/techno/technoui/jb/JbTab;->get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
     move-result-object v3
-  .line 120
+  .line 172
     instance-of v2, v1, Landroid/widget/TextView;
     if-eqz v2, :L1
-  .line 121
+  .line 173
     check-cast v1, Landroid/widget/TextView;
-  .line 122
+  .line 174
     invoke-virtual { v1 }, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
     move-result-object v2
     check-cast v2, Landroid/view/ViewGroup;
-  .line 123
+  .line 175
     if-eqz v2, :L1
-  .line 124
+  .line 176
     invoke-virtual { v2, v1 }, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
-  .line 125
+  .line 177
     const/4 v5, 0
     invoke-virtual { v2, v1, v5 }, Landroid/view/ViewGroup;->addView(Landroid/view/View;I)V
-  .line 126
+  .line 178
     const/4 v5, 2
     const/high16 v6, 0x41d00000
     invoke-virtual { v1, v5, v6 }, Landroid/widget/TextView;->setTextSize(IF)V
-  .line 127
+  .line 179
     const/high16 v5, 0x41000000
     mul-float/2addr v5, v4
     invoke-static { v5 }, Ljava/lang/Math;->round(F)I
@@ -80,7 +80,7 @@
     invoke-static { v8 }, Ljava/lang/Math;->round(F)I
     move-result v8
     invoke-virtual { v1, v5, v6, v7, v8 }, Landroid/widget/TextView;->setPadding(IIII)V
-  .line 128
+  .line 180
     invoke-virtual { v2 }, Landroid/view/ViewGroup;->getPaddingLeft()I
     move-result v1
     invoke-virtual { v2 }, Landroid/view/ViewGroup;->getPaddingTop()I
@@ -93,24 +93,24 @@
     move-result v6
     invoke-virtual { v2, v1, v5, v4, v6 }, Landroid/view/ViewGroup;->setPadding(IIII)V
   :L1
-  .line 131
+  .line 183
     instance-of v1, v3, Landroid/widget/LinearLayout;
     if-eqz v1, :L2
-  .line 132
+  .line 184
     move-object v0, v3
     check-cast v0, Landroid/widget/LinearLayout;
     move-object v1, v0
-  .line 133
+  .line 185
     const/16 v2, 21
     invoke-virtual { v1, v2 }, Landroid/widget/LinearLayout;->setGravity(I)V
-  .line 134
+  .line 186
     const v2, 1053609165
     invoke-virtual { v1, v2 }, Landroid/widget/LinearLayout;->setAlpha(F)V
   :L2
-  .line 139
+  .line 191
     return-void
   :L3
-  .line 136
+  .line 188
     move-exception v1
     goto :L2
 .end method
@@ -140,30 +140,43 @@
     return v0
 .end method
 
+.method public static fit(Landroid/view/View;Z)V
+  .registers 4
+  .prologue
+  .line 84
+    invoke-virtual { p0 }, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+    move-result-object v0
+    new-instance v1, Lcom/techno/technoui/jb/JbTab$1;
+    invoke-direct { v1, p0, p1 }, Lcom/techno/technoui/jb/JbTab$1;-><init>(Landroid/view/View;Z)V
+    invoke-virtual { v0, v1 }, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+  .line 128
+    return-void
+.end method
+
 .method private static get(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
   .catch Ljava/lang/Throwable; { :L0 .. :L1 } :L3
   .registers 4
   :L0
   .prologue
-  .line 105
+  .line 157
     invoke-virtual { p0 }, Ljava/lang/Object;->getClass()Ljava/lang/Class;
     move-result-object v0
     invoke-virtual { v0, p1 }, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
     move-result-object v0
-  .line 106
+  .line 158
     const/4 v1, 1
     invoke-virtual { v0, v1 }, Ljava/lang/reflect/Field;->setAccessible(Z)V
-  .line 107
+  .line 159
     invoke-virtual { v0, p0 }, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
   :L1
     move-result-object v0
   :L2
-  .line 109
+  .line 161
     return-object v0
   :L3
-  .line 108
+  .line 160
     move-exception v0
-  .line 109
+  .line 161
     const/4 v0, 0
     goto :L2
 .end method
@@ -226,15 +239,15 @@
   .line 73
     new-instance v1, Landroid/util/DisplayMetrics;
     invoke-direct { v1 }, Landroid/util/DisplayMetrics;-><init>()V
-  .line 74
+  .line 75
     const-string v0, "window"
     invoke-virtual { p0, v0 }, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
     move-result-object v0
     check-cast v0, Landroid/view/WindowManager;
     invoke-interface { v0 }, Landroid/view/WindowManager;->getDefaultDisplay()Landroid/view/Display;
     move-result-object v0
-    invoke-virtual { v0, v1 }, Landroid/view/Display;->getMetrics(Landroid/util/DisplayMetrics;)V
-  .line 75
+    invoke-virtual { v0, v1 }, Landroid/view/Display;->getRealMetrics(Landroid/util/DisplayMetrics;)V
+  .line 76
     return-object v1
 .end method
 
@@ -286,7 +299,7 @@
 .method public static ph(Landroid/content/Context;)I
   .registers 3
   .prologue
-  .line 92
+  .line 144
     invoke-static { p0 }, Lcom/techno/technoui/jb/JbTab;->metrics(Landroid/content/Context;)Landroid/util/DisplayMetrics;
     move-result-object v0
     iget v0, v0, Landroid/util/DisplayMetrics;->heightPixels:I
@@ -299,26 +312,26 @@
 .method public static phone()V
   .registers 1
   .prologue
-  .line 100
+  .line 152
     const/4 v0, 0
     sput-boolean v0, Lcom/techno/technoui/jb/JbTab;->sOn:Z
-  .line 101
+  .line 153
     return-void
 .end method
 
 .method public static pw(Landroid/content/Context;)I
   .registers 4
   .prologue
-  .line 85
+  .line 137
     invoke-static { p0 }, Lcom/techno/technoui/jb/JbTab;->metrics(Landroid/content/Context;)Landroid/util/DisplayMetrics;
     move-result-object v1
-  .line 86
+  .line 138
     const/4 v0, 1
     sput-boolean v0, Lcom/techno/technoui/jb/JbTab;->sOn:Z
-  .line 87
+  .line 139
     iget v0, v1, Landroid/util/DisplayMetrics;->widthPixels:I
     sput v0, Lcom/techno/technoui/jb/JbTab;->sW:I
-  .line 88
+  .line 140
     invoke-static { p0 }, Lcom/techno/technoui/SysBar;->v32(Landroid/content/Context;)Z
     move-result v0
     if-eqz v0, :L1
@@ -341,7 +354,7 @@
   .registers 3
   .prologue
     const/4 v0, 0
-  .line 96
+  .line 148
     sget-boolean v1, Lcom/techno/technoui/jb/JbTab;->sOn:Z
     if-eqz v1, :L0
     sget v1, Lcom/techno/technoui/jb/JbTab;->sW:I
@@ -355,7 +368,7 @@
 .method public static statusW(Landroid/content/Context;)I
   .registers 4
   .prologue
-  .line 80
+  .line 132
     const/4 v0, 1
     invoke-static { p0 }, Lcom/techno/technoui/jb/JbTab;->metrics(Landroid/content/Context;)Landroid/util/DisplayMetrics;
     move-result-object v1
@@ -373,35 +386,35 @@
   .prologue
     const/4 v4, 0
     const/4 v3, 1
-  .line 143
+  .line 195
     invoke-virtual { p2 }, Landroid/view/MotionEvent;->getActionMasked()I
     move-result v0
-  .line 144
+  .line 196
     if-nez v0, :L1
-  .line 145
+  .line 197
     invoke-virtual { p2 }, Landroid/view/MotionEvent;->getRawX()F
     move-result v0
     sput v0, Lcom/techno/technoui/jb/JbTab;->sDx:F
-  .line 146
+  .line 198
     invoke-virtual { p2 }, Landroid/view/MotionEvent;->getRawY()F
     move-result v0
     sput v0, Lcom/techno/technoui/jb/JbTab;->sDy:F
-  .line 147
+  .line 199
     sput-boolean v3, Lcom/techno/technoui/jb/JbTab;->sDown:Z
   :L0
-  .line 161
+  .line 213
     return v3
   :L1
-  .line 148
+  .line 200
     if-ne v0, v3, :L4
-  .line 149
+  .line 201
     invoke-virtual { p1 }, Landroid/view/View;->getContext()Landroid/content/Context;
     move-result-object v0
     invoke-static { v0 }, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
     move-result-object v0
     invoke-virtual { v0 }, Landroid/view/ViewConfiguration;->getScaledTouchSlop()I
     move-result v0
-  .line 150
+  .line 202
     sget-boolean v1, Lcom/techno/technoui/jb/JbTab;->sDown:Z
     if-eqz v1, :L2
     if-eqz p0, :L2
@@ -423,25 +436,25 @@
     int-to-float v0, v0
     cmpg-float v0, v1, v0
     if-gez v0, :L2
-  .line 151
+  .line 203
     invoke-virtual { p0 }, Lcom/techno/technoui/jb/JbNotificationPanel;->isOpen()Z
     move-result v0
     if-eqz v0, :L3
-  .line 152
+  .line 204
     invoke-virtual { p0 }, Lcom/techno/technoui/jb/JbNotificationPanel;->collapse()V
   :L2
-  .line 157
+  .line 209
     sput-boolean v4, Lcom/techno/technoui/jb/JbTab;->sDown:Z
     goto :L0
   :L3
-  .line 154
+  .line 206
     invoke-virtual { p0 }, Lcom/techno/technoui/jb/JbNotificationPanel;->expand()V
     goto :L2
   :L4
-  .line 158
+  .line 210
     const/4 v1, 3
     if-ne v0, v1, :L0
-  .line 159
+  .line 211
     sput-boolean v4, Lcom/techno/technoui/jb/JbTab;->sDown:Z
     goto :L0
 .end method

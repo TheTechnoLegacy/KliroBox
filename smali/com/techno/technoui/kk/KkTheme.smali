@@ -1079,6 +1079,8 @@
 
     invoke-interface {v0, v1, v2}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    invoke-static {v1, v0}, Lcom/techno/technoui/NavFix;->watch(Landroid/view/View;Landroid/view/WindowManager;)V
+
     .line 147
     iget-object v0, p0, Lcom/techno/technoui/kk/KkTheme;->nav:Lcom/techno/technoui/kk/KkNavigationBar;
 

@@ -14,6 +14,8 @@
 
 .field static sBar:Landroid/view/View;
 
+.field static sNav:Landroid/view/View;
+
 .field static hidden:Z = true
 
 
@@ -47,10 +49,16 @@
 
     move-result v0
 
-    if-nez p2, :cond_fo
+    if-nez p2, :cond_nv
 
     sput-object p0, Lcom/techno/technoui/SysBar;->sBar:Landroid/view/View;
 
+    goto :cond_chk
+
+    :cond_nv
+    sput-object p0, Lcom/techno/technoui/SysBar;->sNav:Landroid/view/View;
+
+    :cond_chk
     sget-boolean v1, Lcom/techno/technoui/SysBar;->forceOpaque:Z
 
     if-eqz v1, :cond_fo
@@ -919,6 +927,35 @@
     :goto_0
     invoke-static {v0}, Lcom/techno/technoui/SysBar;->walk(Landroid/view/View;)V
 
+    invoke-static {v2}, Lcom/techno/technoui/SysBar;->autoNav(Z)V
+
     :cond_3
+    return-void
+.end method
+
+.method static autoNav(Z)V
+    .locals 2
+
+    sget-object v0, Lcom/techno/technoui/SysBar;->sNav:Landroid/view/View;
+
+    if-eqz v0, :cond_end
+
+    if-eqz p0, :cond_opq
+
+    const v1, 0x7f0203c7
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundResource(I)V
+
+    goto :goto_done
+
+    :cond_opq
+    const/high16 v1, -0x1000000
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    :goto_done
+    invoke-static {v0}, Lcom/techno/technoui/SysBar;->walk(Landroid/view/View;)V
+
+    :cond_end
     return-void
 .end method

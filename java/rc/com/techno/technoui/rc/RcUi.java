@@ -20,6 +20,10 @@ public final class RcUi {
     public static void sysBar(PreferenceActivity a) {
         try {
             String theme = Rc.sp(a).getString("theme", "android_40");
+            if (!"android_44".equals(theme)) {
+                // depends on system_bar_transparent: must go first, a dependent of a removed preference crashes the screen
+                remove(a, "kk_auto_opaque");
+            }
             if (!"android_44".equals(theme) && !"android_51".equals(theme)) {
                 remove(a, "system_bar_method");
                 remove(a, "system_bar_transparent");

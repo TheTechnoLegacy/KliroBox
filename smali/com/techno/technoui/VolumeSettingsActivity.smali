@@ -22,6 +22,8 @@
 
     invoke-virtual {p0, v0}, Lcom/techno/technoui/VolumeSettingsActivity;->addPreferencesFromResource(I)V
 
+    invoke-static {p0}, Lcom/techno/technoui/VolumeUi;->trim(Landroid/preference/PreferenceActivity;)V
+
     invoke-virtual {p0}, Lcom/techno/technoui/VolumeSettingsActivity;->getActionBar()Landroid/app/ActionBar;
 
     move-result-object v0

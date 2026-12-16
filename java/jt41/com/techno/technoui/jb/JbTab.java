@@ -71,8 +71,60 @@ public final class JbTab {
 
     static DisplayMetrics metrics(Context c) {
         DisplayMetrics m = new DisplayMetrics();
-        ((WindowManager) c.getSystemService("window")).getDefaultDisplay().getMetrics(m);
+        // real pixels of the whole screen: the bar must reach the physical edges whatever the app-visible metrics say
+        ((WindowManager) c.getSystemService("window")).getDefaultDisplay().getRealMetrics(m);
         return m;
+    }
+
+    /**
+     * Keeps the two windows of the tablet bar exactly one bar high (48dp), nav = 240dp at the bottom-left, status =
+     * the rest at the bottom-right, both flush with the real screen bottom, so they join up into one black bar.
+     */
+    public static void fit(final View v, final boolean status) {
+        v.getViewTreeObserver().addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+            int tries;
+
+            @Override
+            public void onGlobalLayout() {
+                try {
+                    Context c = v.getContext();
+                    if (!on(c) || !v.isAttachedToWindow()) {
+                        return;
+                    }
+                    ViewGroup.LayoutParams l = v.getLayoutParams();
+                    if (!(l instanceof WindowManager.LayoutParams)) {
+                        return;
+                    }
+                    WindowManager.LayoutParams lp = (WindowManager.LayoutParams) l;
+                    WindowManager wm = (WindowManager) c.getSystemService("window");
+                    DisplayMetrics m = metrics(c);
+                    int w = status ? statusW(c) : navW(c);
+                    int h = barH(c);
+                    int[] loc = new int[2];
+                    v.getLocationOnScreen(loc);
+                    int gap = m.heightPixels - (loc[1] + v.getHeight());
+                    boolean bad = lp.width != w || lp.height != h || v.getHeight() != h
+                            || (gap > 2 && gap < 120 * m.density);
+                    if (!bad) {
+                        tries = 0;
+                        return;
+                    }
+                    if (tries >= 4) {
+                        return;
+                    }
+                    tries++;
+                    lp.width = w;
+                    lp.height = h;
+                    lp.gravity = status ? 0x55 : 0x53;
+                    if (gap > 2 && gap < 120 * m.density) {
+                        lp.y -= gap;
+                    }
+                    wm.updateViewLayout(v, lp);
+                } catch (Throwable t) {
+                    // ignore
+                }
+            }
+        });
     }
 
     /** Status (right part of the bar) window width. */

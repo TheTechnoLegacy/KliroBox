@@ -119,6 +119,19 @@
 
     move-result-object v0
 
+    const-string v1, "android_44"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :keep_auto
+
+    const-string v2, "kk_auto_opaque"
+
+    invoke-static {p0, v2}, Lcom/techno/technoui/rc/RcUi;->remove(Landroid/preference/PreferenceActivity;Ljava/lang/String;)V
+
+    :keep_auto
     .line 23
     const-string v1, "android_44"
 

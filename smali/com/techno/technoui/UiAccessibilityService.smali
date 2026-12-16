@@ -565,6 +565,8 @@
 
     invoke-static {p0}, Lcom/techno/technoui/LowBattery;->start(Landroid/accessibilityservice/AccessibilityService;)V
 
+    invoke-static {p0}, Lcom/techno/technoui/kg43/LockScreen;->start(Landroid/accessibilityservice/AccessibilityService;)V
+
     invoke-static {p0}, Lcom/techno/technoui/bk/SoundFx;->start(Landroid/content/Context;)V
 
     return-void
@@ -575,6 +577,8 @@
 
     .prologue
     invoke-static {}, Lcom/techno/technoui/LowBattery;->stop()V
+
+    invoke-static {}, Lcom/techno/technoui/kg43/LockScreen;->stop()V
 
     invoke-static {}, Lcom/techno/technoui/bk/SoundFx;->stop()V
 

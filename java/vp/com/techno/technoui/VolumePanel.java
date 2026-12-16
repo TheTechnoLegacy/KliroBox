@@ -25,6 +25,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
+import android.widget.TextView;
 
 import com.techno.technoui.gb.GbVolume;
 import com.techno.technoui.ics.IcsSettings;
@@ -39,7 +40,7 @@ public class VolumePanel {
     static boolean upDown;
     static VolumePanel inst;
 
-    static final int[] EXTRA = {2, 5, 3, 4, 0};
+    static final int[] EXTRA = {2, 0, 3, 5, 4};
 
     final AudioManager am;
     final WindowManager wm;
@@ -52,6 +53,14 @@ public class VolumePanel {
     FrameLayout root;
     LinearLayout extra;
     ImageView moreBtn;
+    ImageView secIcon;
+    View secDiv;
+    LinearLayout mainRow;
+    TextView supView;
+    int forced = -1;
+    View divV;
+    LinearLayout cardV;
+    boolean transl;
     Row main;
     final ArrayList<Row> extras = new ArrayList<Row>();
     ToneGenerator tone;
@@ -149,7 +158,7 @@ public class VolumePanel {
         if ("android_10_22".equals(th)) {
             return GbVolume.onKey(s, e, true);
         }
-        if ("android_40".equals(th) || SysBar.jb(th) || "android_44".equals(th)) {
+        if ("android_40".equals(th) || SysBar.jb(th) || "android_44".equals(th) || "android_51".equals(th)) {
             if (e.getAction() == 0) {
                 VolumePanel v = inst;
                 if (v == null || v.svc != s) {
@@ -164,6 +173,9 @@ public class VolumePanel {
     }
 
     int activeStream() {
+        if (forced >= 0) {
+            return forced;
+        }
         int m = am.getMode();
         if (m == 2 || m == 3) {
             return 0;
@@ -197,7 +209,8 @@ public class VolumePanel {
     }
 
     boolean l51() {
-        return "l51".equals(prefs().getString("volume_panel_style", "ics"));
+        // the 5.1 theme always gets the 5.1 (Lollipop) panel
+        return "android_51".equals(prefs().getString("theme", ""));
     }
 
     boolean moreOn() {
@@ -287,6 +300,25 @@ public class VolumePanel {
         int p = dp(16);
         r.icon = new ImageView(svc);
         r.seek = new VpSeek(svc);
+        if (moreOn() && !l51()) {
+            r.icon.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    openSound();
+                }
+            });
+        }
+        if (l51()) {
+            // 5.1.1: ring/notification icon toggles vibrate <-> normal
+            r.icon.setClickable(true);
+            r.icon.setSoundEffectsEnabled(false);
+            r.icon.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    toggleRinger(r);
+                }
+            });
+        }
         if (l51()) {
             r.icon.setScaleType(ImageView.ScaleType.CENTER);
             r.icon.setMinimumWidth(dp(48));
@@ -319,6 +351,7 @@ public class VolumePanel {
             @Override
             public void onProgressChanged(SeekBar s, int v, boolean user) {
                 if (user) {
+                    dropTransl();
                     try {
                         am.setStreamVolume(r.stream, v, 0);
                     } catch (Throwable t) {
@@ -351,9 +384,118 @@ public class VolumePanel {
         l.setGravity(0x13);
         l.addView(r.icon, new LinearLayout.LayoutParams(-2, -2));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
-        lp.setMargins(0, 0, withMore ? 0 : dp(l51() ? 8 : 16), 0);
-        l.addView(r.seek, lp);
+        lp.setMargins(0, 0, dp(l51() ? 8 : 16), 0);
+        if (l51() && r == main) {
+            // volume_panel_item.xml: suppressor text shares the slot of the seekbar
+            android.widget.FrameLayout holder = new android.widget.FrameLayout(svc);
+            holder.addView(r.seek, new android.widget.FrameLayout.LayoutParams(-1, -2, 0x10));
+            supView = new TextView(svc);
+            supView.setTextSize(14f);
+            supView.setTextColor(0xffffffff);
+            supView.setPadding(dp(8), 0, dp(8), 0);
+            supView.setSingleLine(true);
+            supView.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            supView.setVisibility(View.GONE);
+            holder.addView(supView, new android.widget.FrameLayout.LayoutParams(-1, -2, 0x10));
+            l.addView(holder, lp);
+        } else {
+            l.addView(r.seek, lp);
+        }
+        if (l51() && r == main) {
+            // volume_panel_item.xml: divider + secondary (notification) icon
+            secDiv = new View(svc);
+            secDiv.setBackgroundColor(0x1fffffff);
+            LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(Math.max(1, dp(1)), dp(32));
+            dl.setMargins(dp(8), 0, dp(8), 0);
+            l.addView(secDiv, dl);
+            secIcon = new ImageView(svc);
+            secIcon.setScaleType(ImageView.ScaleType.CENTER);
+            secIcon.setImageResource(l51Res("ic_ringer_audible"));
+            secIcon.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    startSecondary();
+                }
+            });
+            l.addView(secIcon, new LinearLayout.LayoutParams(dp(48), dp(48)));
+            mainRow = l;
+            syncSecondary();
+        }
         return l;
+    }
+
+    int l51Res(String n) {
+        return svc.getResources().getIdentifier("l51v_" + n, "drawable", svc.getPackageName());
+    }
+
+    boolean hasVibrator() {
+        try {
+            return ((android.os.Vibrator) svc.getSystemService("vibrator")).hasVibrator();
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    void toggleRinger(Row r) {
+        if (!(r.stream == 2 || r.stream == 5) || !hasVibrator()) {
+            return;
+        }
+        bump();
+        try {
+            am.setRingerMode(am.getRingerMode() == 2 ? 1 : 2);
+        } catch (Throwable t) {
+            // ignore (do-not-disturb policy access)
+        }
+        updateIcon(r);
+    }
+
+    /** Secondary icon only on non ring/notification streams (5.1.1 showSecondary). */
+    void syncSecondary() {
+        if (secIcon == null) {
+            return;
+        }
+        boolean show = l51() && main != null && main.stream != 2 && main.stream != 5;
+        int vis = show ? View.VISIBLE : View.GONE;
+        secIcon.setVisibility(vis);
+        secDiv.setVisibility(vis);
+        if (mainRow != null) {
+            for (int i = 0; i < mainRow.getChildCount(); i++) {
+                View c = mainRow.getChildAt(i);
+                c.animate().cancel();
+                c.setAlpha(1f);
+                c.setTranslationX(0f);
+            }
+        }
+    }
+
+    /** SecondaryIconTransition: fade the row out, slide the bell onto the icon, then show the notification slider. */
+    void startSecondary() {
+        if (mainRow == null || secIcon == null) {
+            return;
+        }
+        secIcon.setClickable(false);
+        bump();
+        for (int i = 0; i < mainRow.getChildCount(); i++) {
+            View c = mainRow.getChildAt(i);
+            if (c != secIcon) {
+                c.animate().alpha(0f).setDuration(200L).start();
+            }
+        }
+        secIcon.animate().translationXBy(main.icon.getX() - secIcon.getX())
+            .setInterpolator(new android.view.animation.DecelerateInterpolator(1.5f))
+            .setStartDelay(133L).setDuration(267L)
+            .setListener(new android.animation.AnimatorListenerAdapter() {
+                @Override
+                public void onAnimationEnd(android.animation.Animator a) {
+                    secIcon.setClickable(true);
+                    forced = 5;
+                    stream = 5;
+                    main.stream = 5;
+                    syncSecondary();
+                    update();
+                    bump();
+                }
+            }).start();
     }
 
     void build() {
@@ -372,7 +514,10 @@ public class VolumePanel {
         } else {
             card.setBackgroundResource(0x7f02031a);
         }
-        boolean more = moreOn();
+        boolean more = moreOn() && !l51();
+        cardV = card;
+        transl = false;
+        divV = null;
         main = newRow(stream, false);
         LinearLayout first = rowView(main, more);
         if (more) {
@@ -390,15 +535,24 @@ public class VolumePanel {
             moreBtn.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    dropTransl();
                     toggleMore();
                 }
             });
             View div = new View(svc);
             div.setBackgroundColor(l51() ? 0x1fffffff : 0x33ffffff);
-            LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(Math.max(1, dp(1)), -1);
-            dl.setMargins(0, dp(8), 0, dp(8));
+            // volume_adjust.xml: divider 32dip high (centered in the 48dip row, so the panel height is unchanged)
+            LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(Math.max(1, dp(1)), dp(32));
+            // volume_panel_item.xml (5.1.1): divider 1dp x 32dp, 8dp left/right margins
+            dl.setMargins(l51() ? dp(8) : 0, 0, l51() ? dp(8) : 0, 0);
             first.addView(div, dl);
             first.addView(moreBtn, new LinearLayout.LayoutParams(-2, -2));
+            divV = div;
+            if (!l51()) {
+                // CyanogenMod: translucent until first touched
+                // (disabled: the app's panel drawable is already translucent, so content showed through)
+                transl = false;
+            }
         }
         card.addView(first, new LinearLayout.LayoutParams(-1, -2));
         extra = new LinearLayout(svc);
@@ -406,7 +560,26 @@ public class VolumePanel {
         extra.setVisibility(View.GONE);
         extras.clear();
         if (more) {
+            boolean voice = true;
+            try {
+                voice = ((android.telephony.TelephonyManager) svc.getSystemService("phone")).getPhoneType() != 0;
+            } catch (Throwable t) {
+                // ignore
+            }
+            boolean link = true;
+            try {
+                link = android.provider.Settings.System.getInt(svc.getContentResolver(), "volume_link_notification", 1) == 1;
+            } catch (Throwable t) {
+                // ignore
+            }
             for (int st : EXTRA) {
+                // CyanogenMod: no ring slider without a phone, no notification slider while linked to ring
+                if (!voice && (st == 2 || st == 5 || st == 0)) {
+                    continue;
+                }
+                if (voice && link && st == 5) {
+                    continue;
+                }
                 Row r = newRow(st, false);
                 extras.add(r);
                 extra.addView(rowView(r, false), new LinearLayout.LayoutParams(-1, -2));
@@ -427,6 +600,7 @@ public class VolumePanel {
                 if (e.getAction() == 4) {
                     fadeOut();
                 } else {
+                    dropTransl();
                     bump();
                 }
                 return false;
@@ -436,10 +610,68 @@ public class VolumePanel {
 
     android.animation.ValueAnimator expAnim;
 
+    void setTransl(int a) {
+        try {
+            if (cardV != null && cardV.getBackground() != null) {
+                cardV.getBackground().mutate().setAlpha(a);
+            }
+            if (moreBtn != null) {
+                moreBtn.setAlpha(a / 255f);
+                if (moreBtn.getBackground() != null) {
+                    moreBtn.getBackground().mutate().setAlpha(a);
+                }
+            }
+            if (divV != null) {
+                divV.setAlpha(a / 255f);
+            }
+        } catch (Throwable t) {
+            // ignore
+        }
+    }
+
+    /** CyanogenMod: 400ms accelerate from translucent (208) to opaque on first touch. */
+    void dropTransl() {
+        if (!transl) {
+            return;
+        }
+        transl = false;
+        android.animation.ValueAnimator a = android.animation.ValueAnimator.ofInt(208, 255);
+        a.setDuration(400L);
+        a.setInterpolator(new android.view.animation.AccelerateInterpolator());
+        a.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(android.animation.ValueAnimator v) {
+                setTransl(((Integer) v.getAnimatedValue()).intValue());
+            }
+        });
+        a.start();
+    }
+
+    void openSound() {
+        try {
+            android.content.Intent i = new android.content.Intent("android.settings.SOUND_SETTINGS");
+            i.addFlags(0x10000000 | 0x04000000);
+            svc.startActivity(i);
+            fadeOut();
+        } catch (Throwable t) {
+            // ignore
+        }
+    }
+
+    /** CyanogenMod expand(): instant, hides the more button and divider; collapses only on the next show. */
     void toggleMore() {
-        expanded = !expanded;
+        if (expanded) {
+            return;
+        }
+        expanded = true;
+        if (moreBtn != null) {
+            moreBtn.setVisibility(View.GONE);
+        }
+        if (divV != null) {
+            divV.setVisibility(View.GONE);
+        }
+        applyExpanded();
         bump();
-        animateExtra(expanded);
     }
 
     /** Animates the extra rows; the window is first made big enough so nothing is cut off. */
@@ -552,14 +784,16 @@ public class VolumePanel {
             }
         };
         if (l51()) {
-            root.animate().alpha(0f).translationY(-dp(48)).setDuration(200L).withEndAction(end);
+            // popup_exit_material: alpha 1 -> 0, decelerate_cubic, config_activityShortDur (150ms)
+            root.animate().alpha(0f).setDuration(150L)
+                    .setInterpolator(new android.view.animation.DecelerateInterpolator(1.5f)).withEndAction(end);
         } else {
             root.animate().alpha(0f).setDuration(400L).withEndAction(end);
         }
     }
 
     WindowManager.LayoutParams params() {
-        int w = Math.min(dp(l51() ? 360 : 480), svc.getResources().getDisplayMetrics().widthPixels);
+        int w = Math.min(dp(l51() ? 344 : 480), svc.getResources().getDisplayMetrics().widthPixels);
         WindowManager.LayoutParams p = new WindowManager.LayoutParams(w, -2, 2032, 0x40028, -3);
         p.gravity = 0x31;
         // android.R.style.Animation has no entries: stops the system's own window enter/exit animation
@@ -579,6 +813,7 @@ public class VolumePanel {
             }
             root = null;
             expanded = false;
+            forced = -1;
         }
     }
 
@@ -587,19 +822,20 @@ public class VolumePanel {
             root = null;
         }
         // rebuild when the "more" option changed or the panel is not shown
-        if (root != null && (moreBtn != null) != moreOn()) {
+        if (root != null && (moreBtn != null) != (moreOn() && !l51())) {
             remove();
             root = null;
         }
         build();
         main.stream = stream;
+        syncSecondary();
         update();
         applyExpandedDup();
         fadeGen++;
         root.animate().cancel();
         if (!attached) {
             root.setAlpha(0f);
-            root.setTranslationY(l51() ? -dp(48) : 0);
+            root.setTranslationY(0);
         } else if (root.getAlpha() < 1f || root.getTranslationY() != 0f) {
             root.animate().alpha(1f).translationY(0f).setDuration(120L);
         }
@@ -607,8 +843,8 @@ public class VolumePanel {
             try {
                 wm.addView(root, params());
                 attached = true;
-                root.animate().alpha(1f).translationY(0f).setDuration(l51() ? 250L : 150L)
-                        .setInterpolator(new android.view.animation.DecelerateInterpolator());
+                root.animate().alpha(1f).translationY(0f).setDuration(150L)
+                        .setInterpolator(new android.view.animation.DecelerateInterpolator(l51() ? 1.5f : 1f));
             } catch (Throwable t) {
                 // ignore
             }
@@ -623,8 +859,56 @@ public class VolumePanel {
         }
     }
 
+    /** 5.1.1 mNotificationEffectsSuppressor (INotificationManager.getEffectsSuppressor, hidden API). */
+    android.content.ComponentName suppressor() {
+        try {
+            Object b = Class.forName("android.os.ServiceManager").getMethod("getService", String.class)
+                    .invoke(null, "notification");
+            Object inm = Class.forName("android.app.INotificationManager$Stub")
+                    .getMethod("asInterface", android.os.IBinder.class).invoke(null, b);
+            return (android.content.ComponentName) inm.getClass().getMethod("getEffectsSuppressor").invoke(inm);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    String suppressorCaption(android.content.ComponentName c) {
+        try {
+            android.content.pm.PackageManager pm = svc.getPackageManager();
+            android.content.pm.ServiceInfo info = pm.getServiceInfo(c, 0);
+            if (info != null) {
+                CharSequence q = info.loadLabel(pm);
+                if (q != null && q.toString().trim().length() > 0) {
+                    return q.toString().trim();
+                }
+            }
+        } catch (Throwable t) {
+            // fall through
+        }
+        return c.getPackageName();
+    }
+
+    void updateSuppressor() {
+        if (supView == null || main == null) {
+            return;
+        }
+        android.content.ComponentName c = (main.stream == 2 || main.stream == 5) ? suppressor() : null;
+        if (c == null) {
+            main.seek.setVisibility(View.VISIBLE);
+            supView.setVisibility(View.GONE);
+        } else {
+            main.seek.setVisibility(View.GONE);
+            supView.setVisibility(View.VISIBLE);
+            supView.setText("Muted by " + suppressorCaption(c));
+            main.icon.setImageResource(l51Res("ic_ringer_mute"));
+        }
+    }
+
     void update() {
         updateRow(main);
+        if (l51()) {
+            updateSuppressor();
+        }
         for (Row r : extras) {
             updateRow(r);
         }
@@ -645,6 +929,23 @@ public class VolumePanel {
         int st = r.stream;
         boolean z = am.getStreamVolume(st) == 0;
         int res;
+        if (l51()) {
+            String n;
+            if (st == 2 || st == 5) {
+                int m = am.getRingerMode();
+                n = m == 1 ? "ic_ringer_vibrate" : (m == 0 || z ? "ic_ringer_mute" : "ic_ringer_audible");
+            } else if (st == 4) {
+                n = z ? "ic_audio_alarm_mute" : "ic_audio_alarm";
+            } else if (st == 0) {
+                n = null;
+            } else {
+                n = z ? "ic_audio_vol_mute" : "ic_audio_vol";
+            }
+            if (n != null) {
+                r.icon.setImageResource(l51Res(n));
+                return;
+            }
+        }
         if (st == 2) {
             int m = am.getRingerMode();
             res = m == 1 ? 0x7f020324 : (z ? 0x7f020322 : 0x7f020320);

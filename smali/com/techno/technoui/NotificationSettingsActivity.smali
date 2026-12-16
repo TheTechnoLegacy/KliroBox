@@ -131,6 +131,22 @@
 
     invoke-virtual {v0, v1}, Landroid/preference/Preference;->setOnPreferenceChangeListener(Landroid/preference/Preference$OnPreferenceChangeListener;)V
 
+    const-string v0, "test_notification"
+
+    invoke-virtual {p0, v0}, Lcom/techno/technoui/NotificationSettingsActivity;->findPreference(Ljava/lang/CharSequence;)Landroid/preference/Preference;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_tn
+
+    new-instance v1, Lcom/techno/technoui/NotificationSettingsActivity$2;
+
+    invoke-direct {v1, p0}, Lcom/techno/technoui/NotificationSettingsActivity$2;-><init>(Lcom/techno/technoui/NotificationSettingsActivity;)V
+
+    invoke-virtual {v0, v1}, Landroid/preference/Preference;->setOnPreferenceClickListener(Landroid/preference/Preference$OnPreferenceClickListener;)V
+
+    :cond_tn
+
     .line 30
     return-void
 .end method

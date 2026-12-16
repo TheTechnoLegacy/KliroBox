@@ -1057,6 +1057,8 @@
 
     invoke-interface {v0, v1, v2}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    invoke-static {v1, v0}, Lcom/techno/technoui/NavFix;->watch(Landroid/view/View;Landroid/view/WindowManager;)V
+
     .line 147
     iget-object v0, p0, Lcom/techno/technoui/ics/IcsTheme;->nav:Lcom/techno/technoui/ics/IcsNavigationBar;
 
@@ -1098,6 +1100,8 @@
     move-result-object v2
 
     invoke-interface {v0, v1, v2}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-static {v1, v0}, Lcom/techno/technoui/NavFix;->watch(Landroid/view/View;Landroid/view/WindowManager;)V
 
     .line 154
     iget-object v0, p0, Lcom/techno/technoui/ics/IcsTheme;->lastNotifs:[Landroid/service/notification/StatusBarNotification;

@@ -16,7 +16,7 @@
 .method constructor <init>(Lcom/techno/technoui/VolumePanel;)V
   .registers 2
   .prologue
-  .line 79
+  .line 88
     iput-object p1, p0, Lcom/techno/technoui/VolumePanel$4;->this$0:Lcom/techno/technoui/VolumePanel;
     invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
     return-void
@@ -25,9 +25,9 @@
 .method public run()V
   .registers 2
   .prologue
-  .line 82
+  .line 91
     iget-object v0, p0, Lcom/techno/technoui/VolumePanel$4;->this$0:Lcom/techno/technoui/VolumePanel;
     invoke-virtual { v0 }, Lcom/techno/technoui/VolumePanel;->stopBeep()V
-  .line 83
+  .line 92
     return-void
 .end method

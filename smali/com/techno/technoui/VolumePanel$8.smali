@@ -1,10 +1,9 @@
 .class Lcom/techno/technoui/VolumePanel$8;
-.super Ljava/lang/Object;
-.implements Landroid/view/View$OnClickListener;
+.super Landroid/graphics/drawable/ColorDrawable;
 .source "VolumePanel.java"
 
 .annotation system Ldalvik/annotation/EnclosingMethod;
-  value = Lcom/techno/technoui/VolumePanel;->build()V
+  value = Lcom/techno/technoui/VolumePanel;->newRow(IZ)Lcom/techno/technoui/VolumePanel$Row;
 .end annotation
 .annotation system Ldalvik/annotation/InnerClass;
   accessFlags = 0
@@ -13,21 +12,33 @@
 
 .field final synthetic this$0:Lcom/techno/technoui/VolumePanel;
 
-.method constructor <init>(Lcom/techno/technoui/VolumePanel;)V
-  .registers 2
+.method constructor <init>(Lcom/techno/technoui/VolumePanel;I)V
+  .registers 3
   .prologue
-  .line 390
+  .line 327
     iput-object p1, p0, Lcom/techno/technoui/VolumePanel$8;->this$0:Lcom/techno/technoui/VolumePanel;
-    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    invoke-direct { p0, p2 }, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
     return-void
 .end method
 
-.method public onClick(Landroid/view/View;)V
+.method public getIntrinsicHeight()I
   .registers 3
   .prologue
-  .line 393
+  .line 335
     iget-object v0, p0, Lcom/techno/technoui/VolumePanel$8;->this$0:Lcom/techno/technoui/VolumePanel;
-    invoke-virtual { v0 }, Lcom/techno/technoui/VolumePanel;->toggleMore()V
-  .line 394
-    return-void
+    const/high16 v1, 0x41400000
+    invoke-virtual { v0, v1 }, Lcom/techno/technoui/VolumePanel;->dp(F)I
+    move-result v0
+    return v0
+.end method
+
+.method public getIntrinsicWidth()I
+  .registers 3
+  .prologue
+  .line 330
+    iget-object v0, p0, Lcom/techno/technoui/VolumePanel$8;->this$0:Lcom/techno/technoui/VolumePanel;
+    const/high16 v1, 0x41400000
+    invoke-virtual { v0, v1 }, Lcom/techno/technoui/VolumePanel;->dp(F)I
+    move-result v0
+    return v0
 .end method

@@ -16,6 +16,9 @@
     <Preference android:icon="@drawable/st_ic_sound" android:layout="@layout/settings_header_item" android:title="Volume Panel" android:key="volume_panel_menu">
         <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.VolumeSettingsActivity" />
     </Preference>
+    <Preference android:icon="@drawable/st_ic_lock" android:layout="@layout/settings_header_item" android:title="Lock Screen" android:key="lock_screen_menu">
+        <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.LockScreenSettingsActivity" />
+    </Preference>
     <Preference android:icon="@drawable/st_ic_battery" android:layout="@layout/settings_header_item" android:title="Low Battery Screen" android:key="low_battery_menu">
         <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.LowBatterySettingsActivity" />
     </Preference>

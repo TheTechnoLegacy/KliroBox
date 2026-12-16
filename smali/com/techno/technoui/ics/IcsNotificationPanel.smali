@@ -2381,6 +2381,10 @@
 
     invoke-virtual {v4, v6, v7}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(II)V
 
+    const/4 v6, 0x0
+
+    invoke-virtual {v4, v6, v7}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(II)V
+
     iput v5, v4, Landroid/widget/RelativeLayout$LayoutParams;->leftMargin:I
 
     invoke-virtual {v2, v3, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
@@ -2886,7 +2890,6 @@
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     :cond_1
-    invoke-direct {p0}, Lcom/techno/technoui/ics/IcsNotificationPanel;->tabDiag()V
 
     return-void
 .end method

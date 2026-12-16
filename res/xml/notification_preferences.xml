@@ -7,4 +7,6 @@
     <CheckBoxPreference android:title="Tablet-style shade (JB)" android:key="jb_tablet_force" android:summary="Floating notification and quick settings panels. Always on for screens 600dp or wider; check to force it on smaller screens" android:defaultValue="false" />
     <CheckBoxPreference android:title="Hide the system shade" android:key="block_system_shade" android:summary="Close Android's own notification shade if it opens while the custom panel is enabled (Android 12 and later)" android:defaultValue="true" />
     <CheckBoxPreference android:title="Change style of notification directly" android:key="notif_style_direct" android:summary="Hold a notification card to change its style (Default or Silent), dismiss it or turn it off without opening Settings" android:defaultValue="false" />
+    <CheckBoxPreference android:title="Heads-up notifications (Android 5.1)" android:key="l51_heads_up" android:summary="Show high-priority notifications as a floating card at the top of the screen, like Android 5.1" android:defaultValue="true" />
+    <Preference android:title="Test notification" android:key="test_notification" android:summary="Post a high-priority notification to try the current theme's notification look and heads-up" />
 </PreferenceScreen>

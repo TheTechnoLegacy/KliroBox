@@ -37,6 +37,7 @@
         <activity android:label="About" android:name=".bk.AboutActivity"/>
         <activity android:label="Volume Panel" android:name=".VolumeSettingsActivity"/>
         <activity android:label="Low Battery Screen" android:name=".LowBatterySettingsActivity"/>
+        <activity android:label="Lock Screen" android:name=".LockScreenSettingsActivity"/>
         <activity android:label="@string/navigation_bar" android:name=".NavigationBarSettingsActivity"/>
         <service android:exported="true" android:label="@string/app_name" android:name=".UiAccessibilityService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>

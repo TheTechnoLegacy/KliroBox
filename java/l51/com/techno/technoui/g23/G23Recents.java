@@ -68,7 +68,7 @@ public final class G23Recents {
 
     /** Interface screen: the Recents entry is shown for the Jelly Bean-era themes and for Android 2.3. */
     public static boolean showRecents(String theme, boolean jb) {
-        return jb || "android_23".equals(theme) || "android_10_22".equals(theme);
+        return jb || "android_23".equals(theme) || "android_10_22".equals(theme) || "android_40".equals(theme) || "android_44".equals(theme) || "android_51".equals(theme);
     }
 
     static boolean themeIs23(Context c) {

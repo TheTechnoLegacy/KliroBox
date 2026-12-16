@@ -1182,7 +1182,17 @@
   :L1
     return v0
   :L2
-    const/4 v0, 0
+    const-string v0, "android_40"
+    invoke-virtual { v0, p0 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :L0
+    const-string v0, "android_44"
+    invoke-virtual { v0, p0 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :L0
+    const-string v0, "android_51"
+    invoke-virtual { v0, p0 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
     goto :L1
 .end method
 

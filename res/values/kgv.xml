@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="kgv_targets_with_camera">
+        <item>@drawable/kgv_ic_lockscreen_unlock</item>
+        <item>@drawable/kgv_ic_action_assist_generic</item>
+        <item>@drawable/kgv_ic_lockscreen_camera</item>
+        <item>@null</item>
+    </array>
+    <array name="kgv_target_descriptions">
+        <item>Unlock</item>
+        <item>Search</item>
+        <item>Camera</item>
+        <item>@null</item>
+    </array>
+    <array name="kgv_direction_descriptions">
+        <item>Slide right for %1$s.</item>
+        <item>Slide up for %1$s.</item>
+        <item>Slide left for %1$s.</item>
+        <item>@null</item>
+    </array>
+    <array name="kgv_targets_unlock_only">
+        <item>@drawable/kgv_ic_lockscreen_unlock</item>
+    </array>
+    <array name="kgv_target_descriptions_unlock_only">
+        <item>Unlock</item>
+    </array>
+    <array name="kgv_direction_descriptions_unlock_only">
+        <item>Slide right for %1$s.</item>
+    </array>
+</resources>

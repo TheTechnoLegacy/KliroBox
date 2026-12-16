@@ -23,6 +23,8 @@
 
 .field hidden:Z
 
+.field heads:Lcom/techno/technoui/l51/L51Heads;
+
 .field final hook:Lcom/techno/technoui/l51/L51NavBar$Hook;
 
 .field ime:Z
@@ -80,6 +82,10 @@
     new-instance v0, Lcom/techno/technoui/l51/L51Shade;
     invoke-direct { v0, p1 }, Lcom/techno/technoui/l51/L51Shade;-><init>(Landroid/accessibilityservice/AccessibilityService;)V
     iput-object v0, p0, Lcom/techno/technoui/l51/L51Theme;->shade:Lcom/techno/technoui/l51/L51Shade;
+    new-instance v0, Lcom/techno/technoui/l51/L51Heads;
+    iget-object v1, p0, Lcom/techno/technoui/l51/L51Theme;->shade:Lcom/techno/technoui/l51/L51Shade;
+    invoke-direct { v0, p1, v1 }, Lcom/techno/technoui/l51/L51Heads;-><init>(Landroid/accessibilityservice/AccessibilityService;Lcom/techno/technoui/l51/L51Shade;)V
+    iput-object v0, p0, Lcom/techno/technoui/l51/L51Theme;->heads:Lcom/techno/technoui/l51/L51Heads;
   .line 166
     iget-object v0, p0, Lcom/techno/technoui/l51/L51Theme;->last:[Landroid/service/notification/StatusBarNotification;
     if-eqz v0, :L1
@@ -103,6 +109,8 @@
     invoke-static { p1 }, Lcom/techno/technoui/l51/L51NavBar;->windowParams(Landroid/content/Context;)Landroid/view/WindowManager$LayoutParams;
     move-result-object v2
     invoke-interface { v0, v1, v2 }, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-static {v1, v0}, Lcom/techno/technoui/NavFix;->watch(Landroid/view/View;Landroid/view/WindowManager;)V
   .line 175
     iget-object v0, p0, Lcom/techno/technoui/l51/L51Theme;->nav:Lcom/techno/technoui/l51/L51NavBar;
     iget-boolean v1, p0, Lcom/techno/technoui/l51/L51Theme;->ime:Z
@@ -167,6 +175,11 @@
   .registers 4
   .prologue
     const/4 v2, 0
+    iget-object v0, p0, Lcom/techno/technoui/l51/L51Theme;->heads:Lcom/techno/technoui/l51/L51Heads;
+    if-eqz v0, :HN
+    invoke-virtual { v0 }, Lcom/techno/technoui/l51/L51Heads;->detach()V
+    iput-object v2, p0, Lcom/techno/technoui/l51/L51Theme;->heads:Lcom/techno/technoui/l51/L51Heads;
+  :HN
   :L0
   .line 193
     iget-object v0, p0, Lcom/techno/technoui/l51/L51Theme;->fs:Lcom/techno/technoui/ics/IcsFullscreenDetector;
@@ -246,16 +259,22 @@
 .end method
 
 .method public onNotificationPosted(Landroid/service/notification/StatusBarNotification;)V
-  .registers 2
+  .registers 3
   .prologue
-  .line 232
+    iget-object v0, p0, Lcom/techno/technoui/l51/L51Theme;->heads:Lcom/techno/technoui/l51/L51Heads;
+    if-eqz v0, :HN
+    invoke-virtual { v0, p1 }, Lcom/techno/technoui/l51/L51Heads;->onPosted(Landroid/service/notification/StatusBarNotification;)V
+  :HN
     return-void
 .end method
 
 .method public onNotificationRemoved(Landroid/service/notification/StatusBarNotification;)V
-  .registers 2
+  .registers 3
   .prologue
-  .line 236
+    iget-object v0, p0, Lcom/techno/technoui/l51/L51Theme;->heads:Lcom/techno/technoui/l51/L51Heads;
+    if-eqz v0, :HN
+    invoke-virtual { v0, p1 }, Lcom/techno/technoui/l51/L51Heads;->onRemoved(Landroid/service/notification/StatusBarNotification;)V
+  :HN
     return-void
 .end method
 

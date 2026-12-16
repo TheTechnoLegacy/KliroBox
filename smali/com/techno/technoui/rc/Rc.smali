@@ -100,6 +100,15 @@
 .method public static perform(Landroid/accessibilityservice/AccessibilityService;I)Z
     .locals 4
 
+    invoke-static {p0, p1}, Lcom/techno/technoui/rc/RcStyle;->perform(Landroid/accessibilityservice/AccessibilityService;I)Z
+
+    move-result v3
+
+    if-eqz v3, :rcs_go
+
+    return v3
+
+    :rcs_go
     invoke-static {p0, p1}, Lcom/techno/technoui/g23/G23Recents;->perform(Landroid/accessibilityservice/AccessibilityService;I)Z
     move-result v3
     if-eqz v3, :g23_go

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <CheckBoxPreference android:title="Use Lock Screen" android:key="use_lock_screen" android:defaultValue="false" android:summary="Show this lock screen over the system one when the screen turns on" />
+    <ListPreference android:entries="@array/ls_style_entries" android:title="Style" android:key="lock_screen_style" android:summary="%s" android:defaultValue="android_42" android:dialogTitle="Style" android:entryValues="@array/ls_style_values" />
+    <CheckBoxPreference android:title="Wallpaper" android:key="lock_screen_wallpaper" android:defaultValue="true" android:summary="Show your wallpaper behind the lock screen (black when off or unavailable)" />
+    <CheckBoxPreference android:title="Camera and Search shortcuts" android:key="lock_screen_shortcuts" android:defaultValue="true" android:summary="Slide to the left for Camera, up for Search" />
+    <Preference android:title="Test the Lock Screen" android:key="test_lock_screen" android:summary="Show the lock screen now" />
+</PreferenceScreen>
