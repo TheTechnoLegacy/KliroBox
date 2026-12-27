@@ -1,0 +1,1 @@
+S:layout:notification_guts S:string:abbrev_wday_month_day_no_year_alarm C:drawable:notification_icon_legacy_bg C:dimen:notification_large_icon_circle_padding C:color:notification_icon_bg_color

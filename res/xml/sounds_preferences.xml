@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <CheckBoxPreference android:title="Custom system sounds" android:key="sounds_enabled" android:defaultValue="false" android:summary="Play these sounds for system events" />
+    <ListPreference android:entries="@array/snd_pack_entries" android:entryValues="@array/snd_pack_values" android:title="Sound set" android:key="sounds_pack" android:summary="%s" android:defaultValue="a44" android:dialogTitle="Sound set" android:dependency="sounds_enabled" />
+    <PreferenceCategory android:title="Events">
+    <ListPreference android:dependency="sounds_enabled" android:entries="@array/snd_mode_entries" android:entryValues="@array/snd_mode_values" android:title="Touch / tap" android:key="snd_tap" android:summary="%s" android:defaultValue="off" android:dialogTitle="Touch / tap" />
+    <ListPreference android:dependency="sounds_enabled" android:entries="@array/snd_mode_entries" android:entryValues="@array/snd_mode_values" android:title="Screen lock" android:key="snd_lock" android:summary="%s" android:defaultValue="default" android:dialogTitle="Screen lock" />
+    <ListPreference android:dependency="sounds_enabled" android:entries="@array/snd_mode_entries" android:entryValues="@array/snd_mode_values" android:title="Screen unlock" android:key="snd_unlock" android:summary="%s" android:defaultValue="default" android:dialogTitle="Screen unlock" />
+    <ListPreference android:dependency="sounds_enabled" android:entries="@array/snd_mode_entries" android:entryValues="@array/snd_mode_values" android:title="Charger connected" android:key="snd_plug" android:summary="%s" android:defaultValue="default" android:dialogTitle="Charger connected" />
+    <ListPreference android:dependency="sounds_enabled" android:entries="@array/snd_mode_entries" android:entryValues="@array/snd_mode_values" android:title="Charger disconnected" android:key="snd_unplug" android:summary="%s" android:defaultValue="default" android:dialogTitle="Charger disconnected" />
+    <ListPreference android:dependency="sounds_enabled" android:entries="@array/snd_mode_entries" android:entryValues="@array/snd_mode_values" android:title="Screenshot" android:key="snd_shot" android:summary="%s" android:defaultValue="default" android:dialogTitle="Screenshot" />
+    </PreferenceCategory>
+    <Preference android:title="Allow screenshot detection" android:key="snd_perm" android:summary="Screenshots are detected by watching for new Screenshot images, which needs storage/photos access. Tap to grant it" android:dependency="sounds_enabled" />
+</PreferenceScreen>

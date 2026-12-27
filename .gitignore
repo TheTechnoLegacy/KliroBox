@@ -1,0 +1,18 @@
+# build output
+build/
+dist/
+*.apk
+*.idsig
+*.dex
+*.class
+__pycache__/
+
+# signing keys
+*.jks
+*.keystore
+
+# editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store

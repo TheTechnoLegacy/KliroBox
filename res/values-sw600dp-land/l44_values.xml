@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <array name="kg44_lockscreen_targets_when_silent">
+        <item>@drawable/i44_ic_lockscreen_unlock</item>
+        <item>@null</item>
+        <item>@drawable/i44_ic_lockscreen_soundon</item>
+        <item>@null</item>
+    </array>
+    <array name="kg44_lockscreen_target_descriptions_when_silent">
+        <item>@string/kg44_description_target_unlock</item>
+        <item>@null</item>
+        <item>@string/kg44_description_target_soundon</item>
+        <item>@null</item>
+    </array>
+    <array name="kg44_lockscreen_direction_descriptions">
+        <item>@string/kg44_description_direction_right</item>
+        <item>@null</item>
+        <item>@string/kg44_description_direction_left</item>
+        <item>@null</item>
+    </array>
+    <array name="kg44_lockscreen_targets_when_soundon">
+        <item>@drawable/i44_ic_lockscreen_unlock</item>
+        <item>@null</item>
+        <item>@drawable/i44_ic_lockscreen_silent</item>
+        <item>@null</item>
+    </array>
+    <array name="kg44_lockscreen_target_descriptions_when_soundon">
+        <item>@string/kg44_description_target_unlock</item>
+        <item>@null</item>
+        <item>@string/kg44_description_target_silent</item>
+        <item>@null</item>
+    </array>
+    <array name="kg44_lockscreen_targets_with_camera">
+        <item>@drawable/i44_ic_lockscreen_unlock</item>
+        <item>@drawable/i44_ic_action_assist_generic</item>
+        <item>@drawable/i44_ic_lockscreen_camera</item>
+        <item>@null</item>
+    </array>
+    <array name="kg44_lockscreen_target_descriptions_with_camera">
+        <item>@string/kg44_description_target_unlock</item>
+        <item>@string/kg44_description_target_search</item>
+        <item>@string/kg44_description_target_camera</item>
+        <item>@null</item>
+    </array>
+    <dimen name="kg44_kg_clock_top_margin">85dp</dimen>
+    <dimen name="kg44_kg_status_line_font_right_margin">16dp</dimen>
+    <integer name="kg44_kg_widget_region_weight">50</integer>
+    <integer name="kg44_kg_security_flipper_weight">50</integer>
+    <integer name="kg44_kg_glowpad_rotation_offset">0</integer>
+</resources>

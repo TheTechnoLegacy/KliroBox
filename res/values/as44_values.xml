@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="as44_navbar_search_snap_margin">40dip</dimen>
+    <dimen name="as44_navbar_search_outerring_diameter">340dp</dimen>
+    <dimen name="as44_navbar_search_outerring_radius">170dp</dimen>
+    <dimen name="as44_navbar_search_up_threshhold">40dip</dimen>
+    <dimen name="as44_navbar_search_panel_height">230dip</dimen>
+    <integer name="as44_config_vibration_duration">0</integer>
+    <integer name="as44_config_search_panel_view_vibration_duration">20</integer>
+    <array name="as44_navbar_search_targets">
+        <item>@null</item>
+        <item>@drawable/i44_ic_action_assist_generic</item>
+        <item>@null</item>
+        <item>@null</item>
+    </array>
+    <array name="as44_navbar_search_target_descriptions">
+        <item>@null</item>
+        <item>@string/as44_description_target_search</item>
+        <item>@null</item>
+        <item>@null</item>
+    </array>
+    <array name="as44_navbar_search_direction_descriptions">
+        <item>@null</item>
+        <item>@string/kg44_description_direction_up</item>
+        <item>@null</item>
+        <item>@null</item>
+    </array>
+    <string name="as44_description_target_search">Search</string>
+</resources>

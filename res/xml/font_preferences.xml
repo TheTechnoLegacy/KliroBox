@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Preference android:title="About fonts" android:selectable="false" android:key="font_desc" android:summary="Roboto is recommended for Android 4.0-4.4 themes, meanwhile Droid Sans is for pre-4.0" />
+    <Preference android:title="Choose font file" android:key="pick_font" android:summary="Pick a .ttf or .otf file" />
+    <Preference android:title="Use default font" android:key="reset_font" />
+</PreferenceScreen>

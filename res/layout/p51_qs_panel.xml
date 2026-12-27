@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<com.techno.technoui.themes.lollipop.panel.qs.QSContainer xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/p51_quick_settings_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/p51_qs_background_primary" android:paddingTop="8dp" android:paddingBottom="8dp" android:elevation="2dp">
+
+    <com.techno.technoui.themes.lollipop.panel.qs.QSPanel android:id="@+id/p51_quick_settings_panel" android:background="#0000" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</com.techno.technoui.themes.lollipop.panel.qs.QSContainer>

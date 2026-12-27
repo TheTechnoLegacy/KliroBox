@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:insetLeft="@dimen/p51c_button_inset_horizontal_material" android:insetTop="@dimen/p51c_button_inset_vertical_material" android:insetRight="@dimen/p51c_button_inset_horizontal_material" android:insetBottom="@dimen/p51c_button_inset_vertical_material">
+    <shape android:shape="rectangle" android:tint="?android:attr/colorButtonNormal">
+        <corners android:radius="@dimen/p51c_control_corner_material" />
+        <solid android:color="@color/p51c_white" />
+        <padding android:left="@dimen/p51c_button_padding_horizontal_material" android:top="@dimen/p51c_button_padding_vertical_material" android:right="@dimen/p51c_button_padding_horizontal_material" android:bottom="@dimen/p51c_button_padding_vertical_material" />
+    </shape>
+</inset>

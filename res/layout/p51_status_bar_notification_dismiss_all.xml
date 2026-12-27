@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<com.techno.technoui.themes.lollipop.panel.statusbar.DismissView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" android:clipChildren="false" android:clipToPadding="false">
+    <com.techno.technoui.themes.lollipop.panel.statusbar.DismissViewButton android:id="@+id/p51_dismiss_text" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="end" android:background="@drawable/p51_ripple_drawable" android:contentDescription="@string/p51_accessibility_clear_all" />
+</com.techno.technoui.themes.lollipop.panel.statusbar.DismissView>

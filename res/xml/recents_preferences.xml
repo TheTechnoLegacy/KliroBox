@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <CheckBoxPreference android:title="Use Recents screen?" android:key="recents_use" android:summary="Use the app's own Recents theme (matches based on the theme), with root, it displays the app's thumbnails" android:defaultValue="false" />
+    <ListPreference android:title="Android 1.0-2.2 Recents style" android:key="recents_style" android:summary="%s" android:defaultValue="22" android:entries="@array/recents_style_entries" android:entryValues="@array/recents_style_values" />
+    <Preference android:title="Usage access (non-Root)" android:summary="Allow KliroBox to display recently used apps via granting Usage Access">
+        <intent android:action="android.settings.USAGE_ACCESS_SETTINGS" />
+    </Preference>
+</PreferenceScreen>

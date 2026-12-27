@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- android-4.2.2_r1 core/res/res/anim/dock_right_exit.xml -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+        android:interpolator="@android:interpolator/accelerate_cubic">
+    <translate android:fromXDelta="0" android:toXDelta="100%"
+        android:startOffset="100" android:duration="250"/>
+</set>

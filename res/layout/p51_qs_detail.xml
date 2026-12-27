@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/p51_qs_detail_background" android:paddingBottom="16dp" android:orientation="vertical">
+
+    <FrameLayout android:id="@android:id/content" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingEnd="16dp" android:gravity="end">
+
+        <TextView android:id="@android:id/button2" style="@style/p51_QSBorderlessButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:minWidth="132dp" android:textAppearance="@style/p51_TextAppearance.QS.DetailButton" android:focusable="true" />
+
+        <TextView android:id="@android:id/button1" style="@style/p51_QSBorderlessButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="88dp" android:textAppearance="@style/p51_TextAppearance.QS.DetailButton" android:focusable="true" />
+
+    </LinearLayout>
+</LinearLayout>

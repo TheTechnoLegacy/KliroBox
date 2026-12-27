@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><color name="p51c_notification_icon_bg_color">#ff9e9e9e</color>
+<color name="p51_system_primary_color">#ff263238</color>
+<color name="p51_notification_material_background_dimmed_color">#d4ffffff</color>
+<color name="p51_notification_ripple_untinted_color">#28000000</color>
+<color name="p51_notification_ripple_color_low_priority">#30000000</color>
+<color name="p51_notification_ripple_tinted_color">#30ffffff</color>
+<color name="p51_notification_material_background_low_priority_color">#ffe0e0e0</color>
+<color name="p51_notification_material_background_color">#fffafafa</color>
+<color name="p51_notification_legacy_background_color">#ff1a1a1a</color>
+<color name="p51_keyguard_overflow_content_color">#ff686868</color>
+<color name="p51_qs_tile_text">#B3FFFFFF</color>
+<color name="p51_qs_tile_divider">#29ffffff</color>
+<color name="p51_system_accent_color">#ff80CBC4</color>
+<color name="p51_qs_text">#FFFFFFFF</color>
+<color name="p51_qs_subhead">#99FFFFFF</color>
+<color name="p51_qs_detail_transition">#66FFFFFF</color>
+<color name="p51c_white">#ffffffff</color>
+<color name="p51c_ripple_material_light">#1f000000</color>
+<color name="p51c_secondary_text_default_material_light">#8a000000</color>
+<color name="p51c_primary_text_default_material_light">#de000000</color>
+<color name="p51_qs_detail_progress_track">#99009688</color>
+<color name="p51_system_secondary_color">#ff384248</color>
+</resources>
