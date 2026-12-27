@@ -1,2 +1,0 @@
-package com.techno.technoui.jb;
-public class JbNotificationPanel extends android.widget.FrameLayout { public JbNotificationPanel(android.accessibilityservice.AccessibilityService s){super(s);} public void attach(){} public void detach(){} public void setNotifications(android.service.notification.StatusBarNotification[] n){} public void expand(){} public void collapse(){} public boolean isOpen(){return false;} }
