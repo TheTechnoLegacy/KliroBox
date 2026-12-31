@@ -3,6 +3,16 @@
 Development notes, oldest first. Entries before v399 use older class and folder names; `tools/mapping.json`
 lists where classes moved.
 
+## v406 — Android 1.0-2.2 status bar ported from AOSP
+- Replaced the status bar with ports of the Android 2.2 system server classes: StatusBarView, IconMerger,
+  StatusBarIcon, Ticker, TickerView, DateView and StatusBarPolicy.
+- Original 2.2 icons (signal, roaming, data, Wi-Fi, battery, ringer, Bluetooth, GPS, alarm, "+N", background).
+- Icon order and clock as in AOSP (alarm between battery and clock, 24-hour clock without a leading zero).
+- Wi-Fi icon only when connected; count badge on notification icons; long date in the bar while the panel is open.
+- Differences from AOSP: modern notification icons are tinted dark; LTE shows H (3G on 1.x); 1.0/1.1 use the
+  same art (no AOSP source for them); sync, TTY, mute and speakerphone icons and the car-dock dimming are not included.
+- Untested on a device.
+
 ## 5. Interface menu and Quick Settings tiles (v176–v181)
 Settings tree: Main -> **Interface** (`qs/InterfaceActivity`, `res/xml/interface_preferences.xml`) ->
 Notifications / System Bar / **Quick Settings** (`qs/QsMenuActivity`, `quicksettings_preferences.xml`; only on the
@@ -49,6 +59,7 @@ Smali tips: `.locals` must cover scratch registers, `invoke` takes max 5 registe
 method, cross-package constructors must be public.
 
 ## 6. Known limitations / debugging
+- Lock screen: fixed unlocking sometimes doing nothing (a correct pattern stayed on screen). After screen off/on or leaving the lock screen briefly, the activity still on screen was no longer connected to the lock screen, so there was nothing to close.
 - Diagnostic toasts remain in builds (Root hide/overlay, Recents thumbnails, `Style:` toasts).
 - A `VerifyError` toast on startup means a smali method fails verification; the toast names the class/method.
   (v176 had one: a copied `rLoc` pointed at `kk/JbQuickSettings`; fixed in v177.) dex2jar also prints int `.array-data` as bytes; `fix_smali.py` converts them.
@@ -850,3 +861,115 @@ Not tested on a device.
 ## v403 — license notice
 KliroBox is under GPLv3 (confirmed by the author). Notice added to About > Open source information; LICENSE (GPL-3
 text) added at the source root. Not tested on a device.
+
+## v404 — 4.1 tablet system bar ported from AOSP; top strip follows the status bar
+**versionCode is pinned at 404: do not raise it until the author says so.** Later builds with this number add a
+note here instead.
+
+- 4.0 tablet: the black top strip now hides when the system status bar is hidden (IcsTheme.applyBarVisibility).
+  The right half of the tablet bar now leaves only in real full screen, so it stays on a home screen that just
+  hides the status bar.
+- IcsFullscreenDetector: a status bar hidden through window insets can stay in the accessibility window list, so
+  the inset sensor's "hidden" now counts once it has seen the bar (all themes).
+- 4.1 theme with sw >= 600dp: new `themes/icsmr/systembar/Jt41*` written from android-4.1.2_r1 SystemUI
+  (system_bar, notification area, notification panel + title + SettingsView, TabletTicker), art imported with a
+  `jt_` prefix. `Jt41Theme` picks `Jt41Tablet` or the phone `JbTheme` by screen size. Rows are the existing 4.x
+  `JbNotificationRow(Layout)`. The same black top strip as 4.0, with the same hide rule. `JbTab` (the old
+  imitation) is no longer reached.
+- Differences from AOSP: no single-icon peek (its code exists in 4.1.2 but is never wired up, so this matches);
+  no lights-out, menu key or compatibility-zoom button (an accessibility service cannot see when apps ask for
+  them); fewer than 5 notification icons on narrow screens so they fit; airplane mode needs root, otherwise its
+  settings page opens; the IME button opens Android's keyboard picker.
+Not tested on a device.
+
+### v404, second build — 4.1 tablet key icons
+The keys drew their icons at full image size (ScaleType.CENTER). AOSP's KeyButtonView keeps ImageView's
+FIT_CENTER, which shrinks the 104x62dp art into the 80x48dp key (about 23% smaller). Not tested on a device.
+
+## v404, third build — full screen detection with the notification panel open
+- 4.1 tablet panel window is now not focusable (flags 0x1000128). A focused window takes control of the system
+  bars on Android, so opening it brought back bars that the app underneath had hidden. Hardware / gesture Back no
+  longer closes this panel; the Back key on our bar, the panel's own close paths and tapping outside still do.
+- `IcsFullscreenDetector.scan()` (all themes): while a full-screen accessibility overlay is up, a system bar that
+  is missing from the window list counts as unknown (the last answer is kept), because the overlay hides the
+  windows under it from the list.
+
+## v404, sixth build — fourth and fifth build changes removed
+They could keep the bars hidden in apps that are not full screen. Gone: the once-a-second bar check, the inset
+sensor override for the navigation bar, and `FsReturn`. Detection is back to the third build.
+
+## v404, seventh build — physical keyboard
+- `VolumePanel.onKey` consumed every key on the 4.0–5.1 themes (anything that was not Volume Up counted as
+  Volume Down), so typing on a keyboard opened the volume panel. It now only takes Volume Up / Down.
+
+## v405 — brightness in the 4.4 and 4.2–4.3 quick settings
+- Version pinned at 405 until the user allows a change.
+- `KkQuickSettings` / `JbQuickSettings`: the "Modify system settings" check in `setBrightness` and `flip` was
+  inverted. With the permission granted it went to `su` (and opened the permission screen when that failed); without
+  it, it tried a write that could not work. Now: permission -> write directly, otherwise root, then the screen.
+
+## v405, second build — bar height on the 4.1 tablet theme
+- The system bar was fixed at 48dp, so "Navigation Bar thickness" and "Use system landscape height" did nothing.
+  Its window now uses `IcsSettings.navBarThicknessPx`, the bar contents scale with it, and the notification panel
+  sits on top of the new height. (The ticker stays 48dp.)
+
+## v405, third build — crash after drawing the correct lock pattern
+- `PatternHost.keyguardDone` closed the lock screen synchronously, so `cleanUp()` nulled the pattern screen's
+  callback before `reportSuccessfulUnlockAttempt()` ran. It is now posted. Shared by the 1.x–4.1 pattern screens.
+
+## v405, fourth build — crash after a wrong lock pattern
+- The pattern screens look resources up by name (`KP.r`), and the strings (`lp23_*`, `lp32_*`, `kg40_*`) were never
+  added, so the first use returned id 0 and crashed. Added from each version's AOSP `strings.xml`
+  (`res/values/pattern_strings.xml`; 4.1 says "Try again"), plus the three 2.3 idle icons.
+
+## v405, fifth build — slide screen showing through the pattern screen (1.x–4.1)
+- `LockScreen.root` is null for these styles, so `showGate` had nothing to hide and both screens drew on top of each
+  other. The slide view is now kept in `LockScreen.slide`, hidden while the pattern screen is up, and restored (ring
+  reset on 4.0 / 4.1) when the pattern screen is cancelled.
+
+## v405, sixth build — Emergency call button and direct pattern screen
+- No Emergency call button without a KliroBox pattern: `LockPatternUtils.isSecure()` (4.2–4.4) no longer counts the
+  phone's own system lock.
+- 4.0 / 4.1 pattern screen: `LockPatternUtils40.updateEmergencyCallButtonState` was a stub that always hid the
+  button; now as in android-4.0.4_r1, with its icons.
+- 4.0 / 4.1 with a pattern open straight on the pattern screen (no slide first), as the real keyguard did. 4.2–4.3
+  already did this inside `KeyguardHostView`.
+
+## v405, seventh build — no carrier label in quick settings (4.2–4.4)
+- As in AOSP `updateCarrierLabelVisibility`, the label belongs to the notification list only. `updateCarrier()` now
+  hides it while quick settings is showing and runs right after every flip.
+
+## v406 — version 2.0.1
+- versionCode 406, versionName 2.0.1. Pinned at 406 until the user allows a change.
+- New option "Select the app opened by Settings button" (Holo dialog with the launcher apps, default: Settings). 4.0-4.1: Interface > Notifications. 4.2-4.3, 4.4, 5.1: Interface > Quick Settings (on 5.1 that screen has only this option). Applies to the Settings buttons of the 4.0 - 5.1 panels, including the tablet ones.
+- Lock screen: Home and Recents no longer get past it. The app's own nav bar keys (and the assist gesture) do nothing while locked; after the system's own Home / Recents the lock screen comes straight back (root, or the new "Display over other apps" entry in Lock Screen settings; otherwise Android can delay it about 5 s).
+- Navigation Bar: new "Capacitive Keys" option (1.0-2.3 themes only). Replaces the bar with the phone's keys: Dream (1.0-1.6), One (2.0-2.2), S (2.3).
+- Capacitive Keys artwork redrawn as our own vector art (tools/keys/*.svg, rendered by tools/keys/render.py); the picture crops are gone.
+- Capacitive Keys used to use the key strips from the reference pictures (assets/keys; S from a 1000 px picture), no press highlight; the Dream bar is the same height as the others.
+- Capacitive Keys (Dream): removed the gloss from the buttons and the Menu key.
+- Capacitive Keys: the trackball works without root on Android 13+ (accessibility D-pad actions); Menu uses the system Menu action on Android 16+.
+
+## v406 — Android 5.1: brightness and settings
+- Brightness: the 5.1 slider wrote its own value back as soon as it loaded (never below 10, auto
+  brightness off), so picking the theme or opening the shade brightened a screen set to minimum.
+  It now writes only when the slider is moved, and goes down to 1.
+- 5.1 now follows: status bar thickness and side padding, "hide in full screen" (each bar on its
+  own), Mock Signal, the data icon on Wi-Fi, ColorInd, nav bar thickness, swap back/recents, the
+  keyboard back arrow, the landscape settings. Changes apply at once.
+- Landscape phones get the 5.1 side navigation bar.
+- "On but replacing system" no longer leaves the system heads-up off under 5.1, which has no
+  popup of its own (replaced by the next point).
+- "Heads-up notifications" works again: themes/lollipop/L51Heads is a new port of
+  HeadsUpNotificationView from android-5.1.1_r38 on the shade's own notification row and
+  SwipeHelper. 10 s decay, 700 ms touch delay, swipe sideways to dismiss, swipe up to snooze the
+  app for 60 s, down to open the shade. The notification stays out of the shade while it is up.
+  "On but replacing system" turns the system's pop-up off when this one is on.
+Not tested on a device.
+
+## v406 — 1.0-2.3 low battery dialog size
+- The xhdpi/xxhdpi/xxxhdpi copies of the gf_/gl_ button, popup and divider images were the hdpi
+  files, so they drew at half size on dense screens (27dp OK buttons instead of 48dp). Removed;
+  Android now scales the hdpi originals.
+- The dialog spans the screen width on phones; the popup image supplies the side margins.
+Not tested on a device.
+

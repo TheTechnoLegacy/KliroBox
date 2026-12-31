@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <bool name="kg44_target_honeycomb_needs_options_menu">false</bool>
+    <bool name="kg44_show_ongoing_ime_switcher">true</bool>
+    <bool name="kg44_kg_share_status_area">false</bool>
+    <bool name="kg44_kg_sim_puk_account_full_screen">false</bool>
+    <bool name="kg44_kg_show_ime_at_screen_on">false</bool>
+    <bool name="kg44_kg_enable_camera_default_widget">false</bool>
+    <bool name="kg44_kg_center_small_widgets_vertically">true</bool>
+    <bool name="kg44_kg_top_align_page_shrink_on_bouncer_visible">false</bool>
+    <dimen name="kg44_keyguard_lockscreen_outerring_diameter">364dp</dimen>
+    <dimen name="kg44_face_unlock_height">430dip</dimen>
+    <dimen name="kg44_glowpadview_target_placement_radius">182dip</dimen>
+    <dimen name="kg44_keyguard_pattern_unlock_status_line_font_size">14sp</dimen>
+    <dimen name="kg44_kg_status_clock_font_size">141dp</dimen>
+    <dimen name="kg44_kg_status_line_font_size">16sp</dimen>
+    <dimen name="kg44_kg_clock_top_margin">0dp</dimen>
+    <dimen name="kg44_kg_status_line_font_right_margin">50dp</dimen>
+    <dimen name="kg44_kg_widget_pager_horizontal_padding">24dp</dimen>
+    <dimen name="kg44_kg_widget_pager_top_padding">0dp</dimen>
+    <dimen name="kg44_kg_widget_pager_bottom_padding">0dp</dimen>
+    <dimen name="kg44_kg_runway_lights_top_margin">-10dp</dimen>
+    <dimen name="kg44_keyguard_security_view_margin">12dp</dimen>
+    <dimen name="kg44_keyguard_muliuser_selector_margin">12dp</dimen>
+    <dimen name="kg44_widget_label_font_size">16dp</dimen>
+    <dimen name="kg44_widget_big_font_size">141dp</dimen>
+    <integer name="kg44_kg_carousel_angle">60</integer>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <CheckBoxPreference android:title="Use Volume Panel" android:key="use_volume_panel" android:defaultValue="false" />
+    <ListPreference android:title="Panel style" android:key="volume_panel_style" android:summary="%s" android:defaultValue="ics" android:dialogTitle="Panel style" android:entries="@array/vp_style_entries" android:entryValues="@array/vp_style_values" android:dependency="use_volume_panel" />
+    <CheckBoxPreference android:title="Use the beep sound" android:key="use_volume_beep" android:summary="Play a sound when you change the volume" android:defaultValue="true" android:dependency="use_volume_panel" />
+    <CheckBoxPreference android:title="Use the More button" android:key="use_volume_more" android:summary="Add a button that expands the panel with all volume sliders" android:defaultValue="false" android:dependency="use_volume_panel" />
+    <ListPreference android:title="Change default sound" android:key="volume_default_stream" android:summary="%s" android:defaultValue="auto" android:dialogTitle="Default volume" android:entries="@array/vp_default_entries" android:entryValues="@array/vp_default_values" android:dependency="use_volume_panel" />
+</PreferenceScreen>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<com.techno.technoui.themes.lollipop.panel.keyguard.AlphaOptimizedLinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:padding="@dimen/p51_qs_panel_padding" android:visibility="invisible" android:background="@drawable/p51_btn_borderless_rect">
+
+    <TextView android:id="@android:id/title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textAppearance="@style/p51_TextAppearance.QS.DetailHeader" />
+
+    <Switch android:id="@android:id/toggle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clickable="false" android:textAppearance="@style/p51_TextAppearance.QS.DetailHeader" />
+
+</com.techno.technoui.themes.lollipop.panel.keyguard.AlphaOptimizedLinearLayout>

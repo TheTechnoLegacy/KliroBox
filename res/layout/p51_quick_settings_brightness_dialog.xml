@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:paddingLeft="16dp" android:paddingRight="16dp" style="@style/p51_BrightnessDialogContainer">
+
+    <ImageView android:id="@+id/p51_brightness_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:layout_marginEnd="8dp" android:src="@drawable/p51_ic_qs_brightness_auto_off" android:contentDescription="@null" android:visibility="gone" />
+
+    <com.techno.technoui.themes.lollipop.panel.settings.ToggleSlider android:id="@+id/p51_brightness_slider" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:layout_weight="1" />
+
+</LinearLayout>

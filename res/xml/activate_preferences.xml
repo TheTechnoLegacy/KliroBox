@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/services">
+        <Preference android:title="@string/turn_on_accessibility" android:key="accessibility">
+            <intent android:action="android.settings.ACCESSIBILITY_SETTINGS" />
+        </Preference>
+        <Preference android:title="@string/turn_on_notifications" android:key="notifications">
+            <intent android:action="android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS" />
+        </Preference>
+        <Preference android:title="@string/allow_phone_state" android:key="phone_permission" android:summary="@string/allow_phone_state_summary" />
+    </PreferenceCategory>
+</PreferenceScreen>

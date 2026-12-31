@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/p51_line3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:orientation="horizontal" android:gravity="center_vertical">
+    <TextView android:id="@+id/p51_text" android:textAppearance="@style/p51c_TextAppearance.Material.Notification" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_gravity="center" android:singleLine="true" android:ellipsize="marquee" android:fadingEdge="horizontal" />
+    <TextView android:id="@+id/p51_info" android:textAppearance="@style/p51c_TextAppearance.Material.Notification.Info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:layout_weight="0" android:singleLine="true" android:gravity="center" android:paddingStart="8dp" />
+    <ImageView android:id="@+id/p51_profile_badge_line3" android:layout_width="@dimen/p51c_notification_badge_size" android:layout_height="@dimen/p51c_notification_badge_size" android:layout_gravity="center" android:layout_weight="0" android:layout_marginStart="4dp" android:scaleType="fitCenter" android:visibility="gone" />
+</LinearLayout>

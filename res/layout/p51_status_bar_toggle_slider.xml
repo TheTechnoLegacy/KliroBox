@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <CheckBox android:id="@+id/p51_toggle" android:layout_width="48dp" android:layout_height="0dp" android:layout_alignParentStart="true" android:layout_alignParentTop="true" android:layout_alignParentBottom="true" android:button="@null" android:background="@drawable/p51c_switch_track_material" android:visibility="gone" />
+    <com.techno.technoui.themes.lollipop.panel.settings.ToggleSeekBar android:id="@+id/p51_slider" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_toEndOf="@id/p51_toggle" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_alignParentEnd="true" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="16dp" android:paddingBottom="16dp" android:thumb="@drawable/p51_ic_brightness_thumb" android:splitTrack="false" android:contentDescription="@string/p51_accessibility_brightness" />
+    <TextView android:id="@+id/p51_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_alignStart="@id/p51_toggle" android:layout_alignEnd="@id/p51_toggle" android:layout_centerVertical="true" android:gravity="center" android:paddingTop="26dp" android:textColor="#666666" android:textSize="12sp" android:visibility="gone" />
+</merge>

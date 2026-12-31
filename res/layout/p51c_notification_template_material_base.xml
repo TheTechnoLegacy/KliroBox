@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/p51_status_bar_latest_event_content" android:layout_width="match_parent" android:layout_height="64dp">
+    <include layout="@layout/p51c_notification_template_icon_group" android:layout_width="@dimen/p51c_notification_large_icon_width" android:layout_height="@dimen/p51c_notification_large_icon_height" />
+    <LinearLayout android:id="@+id/p51_notification_main_column" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="top" android:layout_marginStart="@dimen/p51c_notification_large_icon_width" android:minHeight="@dimen/p51c_notification_large_icon_height" android:orientation="vertical">
+        <include layout="@layout/p51c_notification_template_part_line1" />
+        <include layout="@layout/p51c_notification_template_part_line2" />
+        <include layout="@layout/p51c_notification_template_part_line3" />
+    </LinearLayout>
+</FrameLayout>

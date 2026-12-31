@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <dimen name="kg44_kg_clock_top_margin">174dp</dimen>
+    <dimen name="kg44_kg_status_line_font_right_margin">16dp</dimen>
+    <dimen name="kg44_kg_widget_pager_horizontal_padding">32dp</dimen>
+</resources>

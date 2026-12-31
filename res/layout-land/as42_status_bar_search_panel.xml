@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<com.techno.technoui.themes.jellybean.assist.SearchPanelView42
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/search_panel_container"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:paddingBottom="0dip">
+
+    <RelativeLayout
+        android:id="@+id/search_bg_protect"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="0dip">
+
+        <RelativeLayout
+            android:id="@+id/search_panel_container"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_alignParentRight="true">
+
+            <com.techno.technoui.themes.jellybean.glowpad.GlowPad42
+                android:id="@+id/glow_pad_view"
+                android:orientation="vertical"
+                android:layout_width="@dimen/as42_navbar_search_panel_height"
+                android:layout_height="match_parent"
+                android:layout_alignParentBottom="true"
+                android:gravity="left"
+
+                app:targetDrawables="@array/as42_navbar_search_targets"
+                app:targetDescriptions="@array/as42_navbar_search_target_descriptions"
+                app:directionDescriptions="@array/as42_navbar_search_direction_descriptions"
+                app:outerRingDrawable="@drawable/as42_navbar_search_outerring"
+                app:outerRadius="@dimen/as42_navbar_search_outerring_radius"
+                app:innerRadius="@dimen/kg42_glowpadview_inner_radius"
+                app:snapMargin="@dimen/as42_navbar_search_snap_margin"
+                app:feedbackCount="0"
+                app:vibrationDuration="@integer/as42_config_vibration_duration"
+                app:alwaysTrackFinger="true"
+                app:glowRadius="@dimen/kg42_glowpadview_glow_radius"
+                app:pointDrawable="@drawable/i42_ic_lockscreen_glowdot"
+                />
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+</com.techno.technoui.themes.jellybean.assist.SearchPanelView42>

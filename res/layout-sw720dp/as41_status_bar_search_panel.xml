@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<com.techno.technoui.themes.icsmr.assist.SearchPanelView41
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/search_panel_container"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent">
+
+    <com.techno.technoui.themes.icsmr.glowpad.Gp41
+        android:id="@+id/glow_pad_view"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/as41_navbar_search_panel_height"
+        android:layout_gravity="left|bottom"
+        android:gravity="top|right"
+        android:layout_marginLeft="-150dip"
+
+        app:targetDrawables="@array/as41_navbar_search_targets"
+        app:targetDescriptions="@array/as41_navbar_search_target_descriptions"
+        app:directionDescriptions="@array/as41_navbar_search_direction_descriptions"
+        app:handleDrawable="@drawable/as41_navbar_search_handle"
+        app:outerRingDrawable="@drawable/as41_navbar_search_outerring"
+        app:outerRadius="@dimen/as41_navbar_search_outerring_radius"
+        app:innerRadius="@dimen/kg41_glowpadview_inner_radius"
+        app:snapMargin="@dimen/as41_navbar_search_snap_margin"
+        app:feedbackCount="0"
+        app:vibrationDuration="@integer/as41_config_vibration_duration"
+        app:alwaysTrackFinger="true"
+        app:glowRadius="@dimen/kg41_glowpadview_glow_radius"
+        app:pointDrawable="@drawable/i41_ic_lockscreen_glowdot"/>
+
+</com.techno.technoui.themes.icsmr.assist.SearchPanelView41>

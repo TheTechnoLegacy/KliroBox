@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resources of the Android 4.1.2 lock screen (android-4.1.2_r1 core/res), copyright (C) The Android Open Source Project, Apache License 2.0 -->
+<resources>
+    <declare-styleable name="Gp41">
+        <attr name="targetDrawables" />
+        <attr name="targetDescriptions" />
+        <attr name="directionDescriptions" />
+        <attr name="handleDrawable" />
+        <attr name="outerRadius" />
+        <attr name="snapMargin" />
+        <attr name="vibrationDuration" />
+        <attr name="feedbackCount" />
+        <attr name="outerRingDrawable" format="reference" />
+        <attr name="pointDrawable" format="reference" />
+        <attr name="innerRadius" format="dimension" />
+        <attr name="glowRadius" format="dimension" />
+        <attr name="alwaysTrackFinger" format="boolean" />
+    </declare-styleable>
+
+    <dimen name="kg41_glowpadview_target_placement_radius">135dip</dimen>
+    <dimen name="kg41_glowpadview_glow_radius">75dip</dimen>
+    <dimen name="kg41_glowpadview_snap_margin">40dip</dimen>
+    <dimen name="kg41_glowpadview_inner_radius">15dip</dimen>
+
+    <string name="kg41_lockscreen_permanent_disabled_sim_message_short">Unusable SIM card.</string>
+    <string name="kg41_description_target_unlock">Unlock</string>
+    <string name="kg41_description_target_camera">Camera</string>
+    <string name="kg41_description_target_silent">Silent</string>
+    <string name="kg41_description_target_soundon">Sound on</string>
+    <string name="kg41_description_target_search">Search</string>
+    <string name="kg41_description_direction_right">Right for %1$s.</string>
+    <string name="kg41_description_direction_up">Up for %1$s.</string>
+    <string name="kg41_description_direction_left">Left for %1$s.</string>
+
+    <array name="kg41_lockscreen_targets_when_silent">
+        <item>@drawable/i41_ic_lockscreen_unlock</item>
+        <item>@drawable/i41_ic_action_assist_generic</item>
+        <item>@drawable/i41_ic_lockscreen_soundon</item>
+        <item>@null</item>
+    </array>
+    <array name="kg41_lockscreen_target_descriptions_when_silent">
+        <item>@string/kg41_description_target_unlock</item>
+        <item>@string/kg41_description_target_search</item>
+        <item>@string/kg41_description_target_soundon</item>
+        <item>@null</item>
+    </array>
+    <array name="kg41_lockscreen_direction_descriptions">
+        <item>@string/kg41_description_direction_right</item>
+        <item>@string/kg41_description_direction_up</item>
+        <item>@string/kg41_description_direction_left</item>
+        <item>@null</item>
+    </array>
+    <array name="kg41_lockscreen_targets_when_soundon">
+        <item>@drawable/i41_ic_lockscreen_unlock</item>
+        <item>@drawable/i41_ic_action_assist_generic</item>
+        <item>@drawable/i41_ic_lockscreen_silent</item>
+        <item>@null</item>
+    </array>
+    <array name="kg41_lockscreen_target_descriptions_when_soundon">
+        <item>@string/kg41_description_target_unlock</item>
+        <item>@string/kg41_description_target_search</item>
+        <item>@string/kg41_description_target_silent</item>
+        <item>@null</item>
+    </array>
+    <array name="kg41_lockscreen_targets_with_camera">
+        <item>@drawable/i41_ic_lockscreen_unlock</item>
+        <item>@drawable/i41_ic_action_assist_generic</item>
+        <item>@drawable/i41_ic_lockscreen_camera</item>
+        <item>@null</item>
+    </array>
+    <array name="kg41_lockscreen_target_descriptions_with_camera">
+        <item>@string/kg41_description_target_unlock</item>
+        <item>@string/kg41_description_target_search</item>
+        <item>@string/kg41_description_target_camera</item>
+        <item>@null</item>
+    </array>
+</resources>

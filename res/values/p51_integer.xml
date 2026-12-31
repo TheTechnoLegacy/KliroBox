@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><integer name="p51_notification_panel_layout_gravity">0x37</integer>
+<integer name="p51_quick_settings_detail_max_item_count">7</integer>
+<integer name="p51_quick_settings_num_columns">3</integer>
+<integer name="p51_blinds_pop_duration_ms">10</integer>
+</resources>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <array name="kg44_lockscreen_targets_when_silent">
+        <item>@null</item>"
+        <item>@drawable/i44_ic_action_assist_generic</item>
+        <item>@drawable/i44_ic_lockscreen_soundon</item>
+        <item>@drawable/i44_ic_lockscreen_unlock</item>
+    </array>
+    <array name="kg44_lockscreen_target_descriptions_when_silent">
+        <item>@null</item>
+        <item>@string/kg44_description_target_search</item>
+        <item>@string/kg44_description_target_soundon</item>
+        <item>@string/kg44_description_target_unlock</item>
+    </array>
+    <array name="kg44_lockscreen_direction_descriptions">
+        <item>@null</item>
+        <item>@string/kg44_description_direction_up</item>
+        <item>@string/kg44_description_direction_left</item>
+        <item>@string/kg44_description_direction_down</item>
+    </array>
+    <array name="kg44_lockscreen_targets_when_soundon">
+        <item>@null</item>
+        <item>@drawable/i44_ic_action_assist_generic</item>
+        <item>@drawable/i44_ic_lockscreen_silent</item>
+        <item>@drawable/i44_ic_lockscreen_unlock</item>
+    </array>
+    <array name="kg44_lockscreen_target_descriptions_when_soundon">
+        <item>@null</item>
+        <item>@string/kg44_description_target_search</item>
+        <item>@string/kg44_description_target_silent</item>
+        <item>@string/kg44_description_target_unlock</item>
+    </array>
+    <array name="kg44_lockscreen_targets_with_camera">
+        <item>@null</item>
+        <item>@drawable/i44_ic_action_assist_generic</item>
+        <item>@drawable/i44_ic_lockscreen_camera</item>
+        <item>@drawable/i44_ic_lockscreen_unlock</item>
+    </array>
+    <array name="kg44_lockscreen_target_descriptions_with_camera">
+        <item>@null</item>
+        <item>@string/kg44_description_target_search</item>
+        <item>@string/kg44_description_target_camera</item>
+        <item>@string/kg44_description_target_unlock</item>
+    </array>
+    <bool name="kg44_kg_enable_camera_default_widget">false</bool>
+    <bool name="kg44_kg_top_align_page_shrink_on_bouncer_visible">true</bool>
+    <bool name="kg44_kg_share_status_area">false</bool>
+    <bool name="kg44_kg_sim_puk_account_full_screen">false</bool>
+    <dimen name="kg44_kg_emergency_button_shift">30dp</dimen>
+    <dimen name="kg44_kg_secure_padding_height">0dp</dimen>
+    <dimen name="kg44_kg_widget_pager_top_padding">0dp</dimen>
+    <dimen name="kg44_kg_widget_pager_bottom_padding">0dp</dimen>
+    <dimen name="kg44_kg_squashed_layout_threshold">400dp</dimen>
+    <integer name="kg44_kg_selector_gravity">0x13</integer>
+    <integer name="kg44_kg_widget_region_weight">45</integer>
+    <integer name="kg44_kg_security_flipper_weight">55</integer>
+    <integer name="kg44_kg_glowpad_rotation_offset">-90</integer>
+</resources>

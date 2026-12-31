@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1296" height="408" viewBox="0 0 1296 408">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#303030"/><stop offset="0.6" stop-color="#343434"/><stop offset="1" stop-color="#323232"/></linearGradient>
+<radialGradient id="ball" cx="0.5" cy="0.35" r="0.65"><stop offset="0" stop-color="#2b2b2b"/><stop offset="1" stop-color="#0b0b0b"/></radialGradient>
+<clipPath id="tab"><path d="M455 -10 L455 68 Q458 108 505 110 L800 110 Q845 108 848 68 L848 -10 Z"/></clipPath>
+</defs>
+<rect width="1296" height="408" fill="url(#body)"/>
+<rect width="1296" height="9" fill="#161616"/>
+<rect y="12" width="1296" height="7" fill="#484848"/>
+<g clip-path="url(#tab)"><rect x="440" width="420" height="120" fill="#1b1b1b"/></g>
+<path d="M455 -10 L455 68 Q458 108 505 110 L800 110 Q845 108 848 68 L848 -10" fill="none" stroke="#0a0a0a" stroke-width="10"/>
+<g fill="none" stroke="#a4a4a4" stroke-width="6" stroke-linejoin="bevel">
+<path d="M567 76 L567 40 L581 66 L595 40 L595 76"/>
+<path d="M644 40 L624 40 L624 74 L644 74 M624 56 L641 56"/>
+<path d="M664 76 L664 40 L689 74 L689 38"/>
+<path d="M720 38 L720 62 Q721 74 732 74 Q744 74 745 62 L745 38"/>
+</g>
+<g fill="#1b1b1b" stroke="#0c0c0c" stroke-width="9"><circle cx="111" cy="288" r="86"/><circle cx="369" cy="288" r="86"/><circle cx="933" cy="288" r="86"/><circle cx="1190" cy="288" r="86"/></g>
+<circle cx="652" cy="288" r="89" fill="none" stroke="#474747" stroke-width="5"/>
+<circle cx="652" cy="288" r="79" fill="#232323" stroke="#1a1a1a" stroke-width="6"/>
+<circle cx="652" cy="288" r="69" fill="url(#ball)"/>
+<g fill="none" stroke="#bdbdbd" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M134 238 Q144 235 151 242 L159 250 Q163 256 157 262 L142 275 Q136 280 130 275 L125 270 Q109 281 101 299 L106 306 Q109 312 104 318 L93 330 Q87 336 80 331 L69 321 Q63 314 68 304 Q90 258 134 238 Z"/>
+<path d="M369 237 L415 283 L401 283 L401 321 L381 321 L381 299 L358 299 L358 321 L336 321 L336 283 L321 283 Z"/>
+<path d="M892 276 L928 243 L928 263 C962 263 981 288 982 320 C970 300 954 293 928 296 L928 312 Z"/>
+<path d="M1138 270 C1140 250 1162 241 1193 241 C1224 241 1247 250 1249 270 L1249 281 Q1249 287 1242 286 L1224 284 Q1218 283 1218 277 L1218 267 Q1193 258 1168 267 L1168 277 Q1168 283 1162 284 L1145 286 Q1138 287 1138 281 Z"/>
+<path d="M1181 304 A19 19 0 1 0 1205 304 M1193 290 L1193 313"/>
+</g>
+</svg>

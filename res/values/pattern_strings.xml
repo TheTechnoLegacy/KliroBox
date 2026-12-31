@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AOSP core/res strings.xml of each version, used by the pattern unlock screens -->
+    <string name="kg40_lockscreen_pattern_instructions">Draw pattern to unlock</string>
+    <string name="kg40_lockscreen_pattern_wrong">Sorry, try again</string>
+    <string name="kg40_lockscreen_too_many_failed_attempts_countdown">Try again in %d seconds.</string>
+    <string name="lp23_full_wday_month_day_no_year">EEEE, MMMM d</string>
+    <string name="lp23_lockscreen_battery_short">%d%%</string>
+    <string name="lp23_lockscreen_charged">Charged.</string>
+    <string name="lp23_lockscreen_forgot_pattern_button_text">Forgot pattern?</string>
+    <string name="lp23_lockscreen_low_battery">Connect your charger.</string>
+    <string name="lp23_lockscreen_pattern_instructions">Draw pattern to unlock</string>
+    <string name="lp23_lockscreen_pattern_wrong">Sorry, try again</string>
+    <string name="lp23_lockscreen_plugged_in">Charging (%d%%)</string>
+    <string name="lp23_lockscreen_too_many_failed_attempts_countdown">Try again in %d seconds.</string>
+    <string name="lp32_full_wday_month_day_no_year">EEEE, MMMM d</string>
+    <string name="lp32_lockscreen_charged">Charged.</string>
+    <string name="lp32_lockscreen_forgot_pattern_button_text">Forgot pattern?</string>
+    <string name="lp32_lockscreen_low_battery">Connect your charger.</string>
+    <string name="lp32_lockscreen_pattern_instructions">Draw pattern to unlock</string>
+    <string name="lp32_lockscreen_pattern_wrong">Sorry, try again</string>
+    <string name="lp32_lockscreen_plugged_in">Charging (%d%%)</string>
+    <string name="lp32_lockscreen_too_many_failed_attempts_countdown">Try again in %d seconds.</string>
+    <string name="kg41_lockscreen_pattern_wrong">Try again</string>
+    <string name="kg40_lockscreen_return_to_call">Return to call</string>
+</resources>

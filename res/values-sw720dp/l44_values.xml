@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <dimen name="kg44_kg_status_clock_font_size">188dp</dimen>
+    <dimen name="kg44_kg_status_line_font_size">19sp</dimen>
+    <dimen name="kg44_kg_clock_top_margin">0dp</dimen>
+    <dimen name="kg44_kg_status_line_font_right_margin">32dp</dimen>
+    <dimen name="kg44_kg_widget_pager_horizontal_padding">80dp</dimen>
+    <dimen name="kg44_kg_widget_pager_top_padding">0dp</dimen>
+    <dimen name="kg44_kg_widget_pager_bottom_padding">0dp</dimen>
+    <dimen name="kg44_kg_runway_lights_top_margin">-30dp</dimen>
+    <dimen name="kg44_keyguard_muliuser_selector_margin">24dp</dimen>
+    <dimen name="kg44_keyguard_avatar_frame_stroke_width">3dp</dimen>
+    <dimen name="kg44_keyguard_avatar_size">88dp</dimen>
+    <dimen name="kg44_keyguard_avatar_name_size">12sp</dimen>
+    <dimen name="kg44_keyguard_security_width">420dp</dimen>
+    <dimen name="kg44_keyguard_security_height">420dp</dimen>
+    <dimen name="kg44_widget_label_font_size">19dp</dimen>
+</resources>

@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <item type="color" name="kg44_transparent">@android:color/transparent</item>
+    <string name="kg44_keyguard_password_enter_pin_code">Type PIN code</string>
+    <string name="kg44_keyguard_password_enter_puk_code">Type PUK and new PIN code</string>
+    <string name="kg44_keyguard_password_enter_puk_prompt">PUK code</string>
+    <string name="kg44_keyguard_password_enter_pin_prompt">New PIN code</string>
+    <string name="kg44_keyguard_password_entry_touch_hint"><font size="17">Touch to type password</font></string>
+    <string name="kg44_keyguard_password_enter_password_code">Type password to unlock</string>
+    <string name="kg44_keyguard_password_enter_pin_password_code">Type PIN to unlock</string>
+    <string name="kg44_keyguard_password_wrong_pin_code">Incorrect PIN code.</string>
+    <string name="kg44_keyguard_label_text">To unlock, press Menu then 0.</string>
+    <string name="kg44_faceunlock_multiple_failures">Maximum Face Unlock attempts exceeded</string>
+    <string name="kg44_keyguard_charged">Charged</string>
+    <string name="kg44_keyguard_plugged_in">Charging, <xliff:g id="number">%d</xliff:g><xliff:g id="percent">%%</xliff:g></string>
+    <string name="kg44_keyguard_low_battery">Connect your charger.</string>
+    <string name="kg44_keyguard_instructions_when_pattern_disabled">Press Menu to unlock.</string>
+    <string name="kg44_keyguard_network_locked_message">Network locked</string>
+    <string name="kg44_keyguard_missing_sim_message_short">No SIM card</string>
+    <string name="kg44_keyguard_missing_sim_message" product="tablet">No SIM card in tablet.</string>
+    <string name="kg44_keyguard_missing_sim_message" product="default">No SIM card in phone.</string>
+    <string name="kg44_keyguard_missing_sim_instructions">Insert a SIM card.</string>
+    <string name="kg44_keyguard_missing_sim_instructions_long">The SIM card is missing or not readable. Insert a SIM card.</string>
+    <string name="kg44_keyguard_permanent_disabled_sim_message_short">Unusable SIM card.</string>
+    <string name="kg44_keyguard_permanent_disabled_sim_instructions">Your SIM card has been permanently disabled.\n
+    Contact your wireless service provider for another SIM card.</string>
+    <string name="kg44_keyguard_sim_locked_message">SIM card is locked.</string>
+    <string name="kg44_keyguard_sim_puk_locked_message">SIM card is PUK-locked.</string>
+    <string name="kg44_keyguard_sim_unlock_progress_dialog_message">Unlocking SIM card\u2026</string>
+    <string name="kg44_keyguard_widget_12_hours_format" translatable="false">h&#58;mm</string>
+    <string name="kg44_keyguard_widget_24_hours_format" translatable="false">kk&#58;mm</string>
+    <string name="kg44_keyguard_accessibility_widget_changed">%1$s. Widget %2$d of %3$d.</string>
+    <string name="kg44_keyguard_accessibility_add_widget">Add widget.</string>
+    <string name="kg44_keyguard_accessibility_widget_empty_slot">Empty</string>
+    <string name="kg44_keyguard_accessibility_unlock_area_expanded">Unlock area expanded.</string>
+    <string name="kg44_keyguard_accessibility_unlock_area_collapsed">Unlock area collapsed.</string>
+    <string name="kg44_keyguard_accessibility_widget"><xliff:g id="widget_index">%1$s</xliff:g> widget.</string>
+    <string name="kg44_keyguard_accessibility_user_selector">User selector</string>
+    <string name="kg44_keyguard_accessibility_status">Status</string>
+    <string name="kg44_keyguard_accessibility_camera">Camera</string>
+    <string name="kg44_keygaurd_accessibility_media_controls">Media controls</string>
+    <string name="kg44_keyguard_accessibility_widget_reorder_start">Widget reordering started.</string>
+    <string name="kg44_keyguard_accessibility_widget_reorder_end">Widget reordering ended.</string>
+    <string name="kg44_keyguard_accessibility_widget_deleted">Widget <xliff:g id="widget_index">%1$s</xliff:g> deleted.</string>
+    <string name="kg44_keyguard_accessibility_expand_lock_area">Expand unlock area.</string>
+    <string name="kg44_keyguard_accessibility_slide_unlock">Slide unlock.</string>
+    <string name="kg44_keyguard_accessibility_pattern_unlock">Pattern unlock.</string>
+    <string name="kg44_keyguard_accessibility_face_unlock">Face unlock.</string>
+    <string name="kg44_keyguard_accessibility_pin_unlock">Pin unlock.</string>
+    <string name="kg44_keyguard_accessibility_password_unlock">Password unlock.</string>
+    <string name="kg44_keyguard_accessibility_pattern_area">Pattern area.</string>
+    <string name="kg44_keyguard_accessibility_slide_area">Slide area.</string>
+    <string name="kg44_keyguard_accessibility_transport_prev_description">Previous track button</string>
+    <string name="kg44_keyguard_accessibility_transport_next_description">Next track button</string>
+    <string name="kg44_keyguard_accessibility_transport_pause_description">Pause button</string>
+    <string name="kg44_keyguard_accessibility_transport_play_description">Play button</string>
+    <string name="kg44_keyguard_accessibility_transport_stop_description">Stop button</string>
+    <string name="kg44_keyguard_accessibility_transport_thumbs_up_description">Thumbs up</string>
+    <string name="kg44_keyguard_accessibility_transport_thumbs_down_description">Thumbs down</string>
+    <string name="kg44_keyguard_accessibility_transport_heart_description">Heart</string>
+    <string name="kg44_keyguard_accessibility_show_bouncer">Unlock to continue</string>
+    <string name="kg44_keyguard_accessibility_hide_bouncer">Launch canceled</string>
+    <string name="kg44_keyguard_accessibility_delete_widget_start">Drop <xliff:g id="widget_index">%1$s</xliff:g> to delete.</string>
+    <string name="kg44_keyguard_accessibility_delete_widget_end"><xliff:g id="widget_index">%1$s</xliff:g> will not be deleted.</string>
+    <string name="kg44_password_keyboard_label_symbol_key">\?123</string>
+    <string name="kg44_password_keyboard_label_alpha_key">ABC</string>
+    <string name="kg44_password_keyboard_label_alt_key">ALT</string>
+    <string name="kg44_keyboardview_keycode_alt">Alt</string>
+    <string name="kg44_keyboardview_keycode_cancel">Cancel</string>
+    <string name="kg44_keyboardview_keycode_delete">Delete</string>
+    <string name="kg44_keyboardview_keycode_done">Done</string>
+    <string name="kg44_keyboardview_keycode_mode_change">Mode change</string>
+    <string name="kg44_keyboardview_keycode_shift">Shift</string>
+    <string name="kg44_keyboardview_keycode_enter">Enter</string>
+    <string name="kg44_description_target_unlock">Unlock</string>
+    <string name="kg44_description_target_camera">Camera</string>
+    <string name="kg44_description_target_silent">Silent</string>
+    <string name="kg44_description_target_soundon">Sound on</string>
+    <string name="kg44_description_target_search">Search</string>
+    <string name="kg44_description_direction_up">Slide up for <xliff:g id="target_description" example="Unlock">%s</xliff:g>.</string>
+    <string name="kg44_description_direction_down">Slide down for <xliff:g id="target_description" example="Unlock">%s</xliff:g>.</string>
+    <string name="kg44_description_direction_left">"Slide left for <xliff:g id="target_description" example="Unlock">%s</xliff:g>.</string>
+    <string name="kg44_description_direction_right">Slide right for <xliff:g id="target_description" example="Unlock">%s</xliff:g>.</string>
+    <string name="kg44_user_switched">Current user <xliff:g id="name" example="Bob">%1$s</xliff:g>.</string>
+    <string name="kg44_kg_emergency_call_label">Emergency call</string>
+    <string name="kg44_kg_forgot_pattern_button_text">Forgot Pattern</string>
+    <string name="kg44_kg_wrong_pattern">Wrong Pattern</string>
+    <string name="kg44_kg_wrong_password">Wrong Password</string>
+    <string name="kg44_kg_wrong_pin">Wrong PIN</string>
+    <string name="kg44_kg_too_many_failed_attempts_countdown">Try again in <xliff:g id="number">%d</xliff:g> seconds.</string>
+    <string name="kg44_kg_pattern_instructions">Draw your pattern</string>
+    <string name="kg44_kg_sim_pin_instructions">Enter SIM PIN</string>
+    <string name="kg44_kg_pin_instructions">Enter PIN</string>
+    <string name="kg44_kg_password_instructions">Enter Password</string>
+    <string name="kg44_kg_puk_enter_puk_hint">SIM is now disabled. Enter PUK code to continue. Contact carrier for details.</string>
+    <string name="kg44_kg_puk_enter_pin_hint">Enter desired PIN code</string>
+    <string name="kg44_kg_enter_confirm_pin_hint">Confirm desired PIN code</string>
+    <string name="kg44_kg_sim_unlock_progress_dialog_message">Unlocking SIM card\u2026</string>
+    <string name="kg44_kg_password_wrong_pin_code">Incorrect PIN code.</string>
+    <string name="kg44_kg_invalid_sim_pin_hint">Type a PIN that is 4 to 8 numbers.</string>
+    <string name="kg44_kg_invalid_sim_puk_hint">PUK code should be 8 numbers or more.</string>
+    <string name="kg44_kg_invalid_puk">Re-enter the correct PUK code. Repeated attempts will permanently disable the SIM.</string>
+    <string name="kg44_kg_invalid_confirm_pin_hint" product="default">PIN codes does not match</string>
+    <string name="kg44_kg_login_too_many_attempts">Too many pattern attempts</string>
+    <string name="kg44_kg_login_instructions">To unlock, sign in with your Google account.</string>
+    <string name="kg44_kg_login_username_hint">Username (email)</string>
+    <string name="kg44_kg_login_password_hint">Password</string>
+    <string name="kg44_kg_login_submit_button">Sign in</string>
+    <string name="kg44_kg_login_invalid_input">Invalid username or password.</string>
+    <string name="kg44_kg_login_account_recovery_hint">Forgot your username or password\?\nVisit <b>google.com/accounts/recovery</b>.</string>
+    <string name="kg44_kg_login_checking_password">Checking account\u2026</string>
+    <string name="kg44_kg_too_many_failed_pin_attempts_dialog_message">
+        You have incorrectly typed your PIN <xliff:g id="number">%d</xliff:g> times.
+        \n\nTry again in <xliff:g id="number">%d</xliff:g> seconds.
+    </string>
+    <string name="kg44_kg_too_many_failed_password_attempts_dialog_message">
+        You have incorrectly typed your password <xliff:g id="number">%d</xliff:g> times.
+        \n\nTry again in <xliff:g id="number">%d</xliff:g> seconds.
+    </string>
+    <string name="kg44_kg_too_many_failed_pattern_attempts_dialog_message">
+        You have incorrectly drawn your unlock pattern <xliff:g id="number">%d</xliff:g> times.
+        \n\nTry again in <xliff:g id="number">%d</xliff:g> seconds.
+    </string>
+    <string name="kg44_kg_failed_attempts_almost_at_wipe" product="tablet">
+       You have incorrectly attempted to unlock the tablet <xliff:g id="number">%d</xliff:g> times.
+       After <xliff:g id="number">%d</xliff:g> more unsuccessful attempts,
+       the tablet will be reset to factory default and all user data will be lost.
+    </string>
+    <string name="kg44_kg_failed_attempts_almost_at_wipe" product="default">
+       You have incorrectly attempted to unlock the phone <xliff:g id="number">%d</xliff:g> times.
+       After <xliff:g id="number">%d</xliff:g> more unsuccessful attempts,
+       the phone will be reset to factory default and all user data will be lost.
+    </string>
+    <string name="kg44_kg_failed_attempts_now_wiping" product="tablet">
+       You have incorrectly attempted to unlock the tablet <xliff:g id="number">%d</xliff:g> times.
+       The tablet will now be reset to factory default.
+    </string>
+    <string name="kg44_kg_failed_attempts_now_wiping" product="default">
+       You have incorrectly attempted to unlock the phone <xliff:g id="number">%d</xliff:g> times.
+       The phone will now be reset to factory default.
+    </string>
+    <string name="kg44_kg_failed_attempts_almost_at_login" product="tablet">
+       You have incorrectly drawn your unlock pattern <xliff:g id="number">%d</xliff:g> times.
+       After <xliff:g id="number">%d</xliff:g> more unsuccessful attempts,
+       you will be asked to unlock your tablet using an email account.\n\n
+       Try again in <xliff:g id="number">%d</xliff:g> seconds.
+    </string>
+    <string name="kg44_kg_failed_attempts_almost_at_login" product="default">
+       You have incorrectly drawn your unlock pattern <xliff:g id="number">%d</xliff:g> times.
+       After <xliff:g id="number">%d</xliff:g> more unsuccessful attempts,
+       you will be asked to unlock your phone using an email account.\n\n
+       Try again in <xliff:g id="number">%d</xliff:g> seconds.
+    </string>
+    <string name="kg44_kg_text_message_separator" product="default">" \u2014 "</string>
+    <string name="kg44_kg_reordering_delete_drop_target_text">Remove</string>
+    <string name="kg44_keyguard_transport_prev_description">Previous track button</string>
+    <string name="kg44_keyguard_transport_next_description">Next track button</string>
+    <string name="kg44_keyguard_transport_pause_description">Pause button</string>
+    <string name="kg44_keyguard_transport_play_description">Play button</string>
+    <string name="kg44_keyguard_transport_stop_description">Stop button</string>
+    <string name="kg44_keyguard_carrier_default">No service.</string>
+    <string name="kg44_abbrev_wday_month_day_no_year">EEEMMMMd</string>
+    <string name="kg44_clock_12hr_format">hm</string>
+    <string name="kg44_clock_24hr_format">Hm</string>
+    <dimen name="kg44_keyguard_lockscreen_outerring_diameter">270dp</dimen>
+    <dimen name="kg44_glowpadcontainer_bottom_margin">-80dp</dimen>
+    <dimen name="kg44_glowpadview_target_placement_radius">135dip</dimen>
+    <dimen name="kg44_glowpadview_glow_radius">75dip</dimen>
+    <dimen name="kg44_glowpadview_snap_margin">40dip</dimen>
+    <dimen name="kg44_glowpadview_inner_radius">15dip</dimen>
+    <dimen name="kg44_keyguard_lockscreen_status_line_font_size">14dip</dimen>
+    <dimen name="kg44_keyguard_lockscreen_status_line_font_right_margin">42dip</dimen>
+    <dimen name="kg44_keyguard_lockscreen_status_line_clockfont_top_margin">22dip</dimen>
+    <dimen name="kg44_keyguard_lockscreen_status_line_clockfont_bottom_margin">12dip</dimen>
+    <dimen name="kg44_keyguard_lockscreen_pin_margin_left">40dip</dimen>
+    <dimen name="kg44_face_unlock_height">330dip</dimen>
+    <dimen name="kg44_kg_security_panel_height">600dp</dimen>
+    <dimen name="kg44_kg_security_view_height">480dp</dimen>
+    <dimen name="kg44_kg_widget_view_width">0dp</dimen>
+    <dimen name="kg44_kg_widget_view_height">0dp</dimen>
+    <dimen name="kg44_kg_status_clock_font_size">75dp</dimen>
+    <dimen name="kg44_kg_status_line_font_size">12dp</dimen>
+    <dimen name="kg44_kg_status_line_font_right_margin">16dp</dimen>
+    <dimen name="kg44_kg_clock_top_margin">-16dp</dimen>
+    <dimen name="kg44_kg_key_horizontal_gap">0dp</dimen>
+    <dimen name="kg44_kg_key_vertical_gap">0dp</dimen>
+    <dimen name="kg44_kg_pin_key_height">60dp</dimen>
+    <dimen name="kg44_kg_secure_padding_height">46dp</dimen>
+    <dimen name="kg44_kg_runway_lights_height">7dp</dimen>
+    <dimen name="kg44_kg_runway_lights_vertical_padding">2dp</dimen>
+    <dimen name="kg44_kg_widget_pager_horizontal_padding">16dp</dimen>
+    <dimen name="kg44_kg_widget_pager_top_padding">0dp</dimen>
+    <dimen name="kg44_kg_widget_pager_bottom_padding">64dp</dimen>
+    <dimen name="kg44_kg_runway_lights_top_margin">0dp</dimen>
+    <dimen name="kg44_accessibility_touch_slop">80dip</dimen>
+    <dimen name="kg44_keyguard_security_width">320dp</dimen>
+    <dimen name="kg44_keyguard_security_height">400dp</dimen>
+    <dimen name="kg44_keyguard_security_view_margin">8dp</dimen>
+    <dimen name="kg44_keyguard_muliuser_selector_margin">8dp</dimen>
+    <dimen name="kg44_keyguard_avatar_frame_stroke_width">2dp</dimen>
+    <dimen name="kg44_keyguard_avatar_frame_shadow_radius">1dp</dimen>
+    <dimen name="kg44_keyguard_avatar_size">66dp</dimen>
+    <dimen name="kg44_keyguard_avatar_name_size">10sp</dimen>
+    <dimen name="kg44_kg_edge_swipe_region_size">24dp</dimen>
+    <dimen name="kg44_kg_squashed_layout_threshold">600dp</dimen>
+    <dimen name="kg44_kg_small_widget_height">160dp</dimen>
+    <dimen name="kg44_bottom_text_spacing_digital">-8dp</dimen>
+    <dimen name="kg44_label_font_size">14dp</dimen>
+    <dimen name="kg44_widget_label_font_size">14dp</dimen>
+    <dimen name="kg44_widget_big_font_size">80dp</dimen>
+    <dimen name="kg44_big_font_size">120dp</dimen>
+    <bool name="kg44_kg_enable_camera_default_widget">true</bool>
+    <bool name="kg44_kg_center_small_widgets_vertically">false</bool>
+    <bool name="kg44_kg_top_align_page_shrink_on_bouncer_visible">true</bool>
+    <bool name="kg44_kg_show_ime_at_screen_on">true</bool>
+    <bool name="kg44_kg_use_all_caps">true</bool>
+    <integer name="kg44_kg_carousel_angle">75</integer>
+    <integer name="kg44_kg_glowpad_rotation_offset">0</integer>
+    <color name="kg44_keyguard_avatar_frame_color">#ffffffff</color>
+    <color name="kg44_keyguard_avatar_frame_shadow_color">#80000000</color>
+    <color name="kg44_keyguard_avatar_nick_color">#ffffffff</color>
+    <color name="kg44_keyguard_avatar_frame_pressed_color">#ff35b5e5</color>
+    <color name="kg44_kg_widget_pager_gradient">#ffffffff</color>
+    <color name="kg44_facelock_spotlight_mask">#CC000000</color>
+    <color name="kg44_clock_white">#ffffffff</color>
+    <color name="kg44_clock_gray">#80ffffff</color>
+    <array name="kg44_lockscreen_targets_when_silent">
+        <item>@drawable/i44_ic_lockscreen_unlock</item>
+        <item>@drawable/i44_ic_action_assist_generic</item>
+        <item>@drawable/i44_ic_lockscreen_soundon</item>
+        <item>@null</item>
+    </array>
+    <array name="kg44_lockscreen_target_descriptions_when_silent">
+        <item>@string/kg44_description_target_unlock</item>
+        <item>@string/kg44_description_target_search</item>
+        <item>@string/kg44_description_target_soundon</item>
+        <item>@null</item>
+    </array>
+    <array name="kg44_lockscreen_direction_descriptions">
+        <item>@string/kg44_description_direction_right</item>
+        <item>@string/kg44_description_direction_up</item>
+        <item>@string/kg44_description_direction_left</item>
+        <item>@null</item>
+    </array>
+    <array name="kg44_lockscreen_targets_when_soundon">
+        <item>@drawable/i44_ic_lockscreen_unlock</item>
+        <item>@drawable/i44_ic_action_assist_generic</item>
+        <item>@drawable/i44_ic_lockscreen_silent</item>
+        <item>@null</item>
+    </array>
+    <array name="kg44_lockscreen_target_descriptions_when_soundon">
+        <item>@string/kg44_description_target_unlock</item>
+        <item>@string/kg44_description_target_search</item>
+        <item>@string/kg44_description_target_silent</item>
+        <item>@null</item>
+    </array>
+    <array name="kg44_lockscreen_targets_with_camera">
+        <item>@drawable/i44_ic_lockscreen_unlock</item>
+        <item>@drawable/i44_ic_action_assist_generic</item>
+        <item>@drawable/i44_ic_lockscreen_camera</item>
+        <item>@null</item>
+    </array>
+    <array name="kg44_lockscreen_target_descriptions_with_camera">
+        <item>@string/kg44_description_target_unlock</item>
+        <item>@string/kg44_description_target_search</item>
+        <item>@string/kg44_description_target_camera</item>
+        <item>@null</item>
+    </array>
+    <array name="kg44_lockscreen_targets_unlock_only">
+        <item>@drawable/i44_ic_lockscreen_unlock</item>
+    </array>
+    <array name="kg44_lockscreen_target_descriptions_unlock_only">
+        <item>@string/kg44_description_target_unlock</item>
+    </array>
+    <style name="kg44_widget_label">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textSize">@dimen/kg44_widget_label_font_size</item>
+    </style>
+    <style name="kg44_big_thin">
+        <item name="android:textSize">@dimen/kg44_big_font_size</item>
+        <item name="android:fontFamily">sans-serif-thin</item>
+    </style>
+    <style name="kg44_widget_big_thin" parent="kg44_big_thin">
+        <item name="android:textSize">@dimen/kg44_widget_big_font_size</item>
+    </style>
+    <string name="kg44_widget_default_package_name"></string>
+    <string name="kg44_widget_default_class_name"></string>
+</resources>

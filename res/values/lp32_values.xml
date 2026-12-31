@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <style name="lp32_Widget">
+        <item name="android:textAppearance">?android:attr/textAppearance</item>
+    </style>
+    <color name="lp32_lockscreen_clock_am_pm">#ff9a9a9a</color>
+    <color name="lp32_lockscreen_clock_background">#b3ffffff</color>
+    <color name="lp32_lockscreen_clock_foreground">#7affffff</color>
+    <string name="lp32_lockscreen_emergency_call">Emergency call</string>
+    <style name="lp32_Widget.Button.Transparent" parent="@android:style/Widget.Button">
+        <item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
+        <item name="android:textColor">#ffffffff</item>
+    </style>
+</resources>
