@@ -1,4 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<com.techno.technoui.themes.lollipop.panel.statusbar.SpeedBumpView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="@dimen/p51_speed_bump_height" android:visibility="gone">
-    <com.techno.technoui.themes.lollipop.panel.statusbar.AlphaOptimizedView android:id="@+id/p51_speedbump_line" android:layout_width="match_parent" android:layout_height="1dp" android:background="#6fdddddd" android:layout_gravity="center_vertical" />
-</com.techno.technoui.themes.lollipop.panel.statusbar.SpeedBumpView>

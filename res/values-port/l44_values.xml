@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <bool name="kg44_action_bar_embed_tabs">false</bool>
-    <bool name="kg44_kg_share_status_area">true</bool>
-    <bool name="kg44_kg_sim_puk_account_full_screen">true</bool>
-    <integer name="kg44_kg_selector_gravity">0x31</integer>
-</resources>

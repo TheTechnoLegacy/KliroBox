@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <Preference android:title="Quick settings tiles" android:summary="Add, remove and reorder tiles">
-        <intent android:targetPackage="com.techno.technoui" android:targetClass="com.techno.technoui.settings.interfaces.QsSettingsActivity" />
-    </Preference>
-    <CheckBoxPreference android:title="Use system icons" android:key="qs_sys_icons" android:summary="Use Android framework icons for tiles where available" android:defaultValue="false" />
-    <CheckBoxPreference android:title="Use default avatar" android:key="qs_default_avatar" android:summary="Show the theme's default picture on the user tile instead of your own" android:defaultValue="false" />
-</PreferenceScreen>
